@@ -15,7 +15,6 @@ export default function Home() {
       <CategoriesSection />
       <GetItAllSection />
       <EngineSection />
-      <PartnersSection />
       <FollowUsSection />
       <FooterSection />
     </main>

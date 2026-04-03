@@ -33,9 +33,25 @@ export function FooterSection() {
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between w-full gap-8">
           {/* Logo and Newsletter Heading */}
           <div className="flex flex-col">
-            <h1 className="text-white font-black text-[clamp(50px,12vw,160px)] leading-none tracking-tight select-none">
-              Plaiss
-            </h1>
+            <div
+              className="relative w-full max-w-[92vw]"
+              style={{ minHeight: 'clamp(50px, 12vw, 160px)' }}
+            >
+              <img
+                src="images/title.svg"
+                alt="Plaiss Logo"
+                className="block w-full h-auto drop-shadow-2xl select-none pointer-events-none"
+                style={{
+                  position: 'absolute',
+                  left: '-6%',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  width: '100%',
+                  maxHeight: 'clamp(320px, 40vw, 1000px)',
+                  objectFit: 'contain',
+                }}
+              />
+            </div>
             <div className="mt-4">
               <h3 className="text-white text-2xl font-normal">Stay Inspired</h3>
               <p className="text-white/80 text-sm mt-1">
@@ -114,7 +130,7 @@ export function FooterSection() {
         {/* Bottom Row */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between w-full mt-10 gap-8 relative">
           {/* Newsletter */}
-          <div className="flex flex-col gap-3 max-w-sm">
+          <div className="flex flex-col gap-3 max-w-sm md:order-1">
             <div className="mt-1">
               <label className="text-white text-xs mb-1 block">
                 Email address <span className="text-white">*</span>
@@ -174,7 +190,7 @@ export function FooterSection() {
           </div>
 
           {/* Contact */}
-          <div className="flex flex-col gap-2 text-white text-sm font-light mb-1">
+          <div className="flex flex-col gap-2 text-white text-sm font-light mb-1 md:absolute md:top-0 md:right-[26%] md:text-right md:items-end">
             <p className="text-xl font-normal mb-1">Address</p>
             {/* <p>contact@plaiss.com</p> */}
             <p>
@@ -189,7 +205,7 @@ export function FooterSection() {
           {/* Scroll to top */}
           <button
             onClick={scrollToTop}
-            className="w-12 h-12 rounded-full border border-white/60 flex items-center justify-center text-white hover:bg-white/10 transition-colors mb-1 self-end md:self-auto"
+            className="w-12 h-12 rounded-full border border-white/60 flex items-center justify-center text-white hover:bg-white/10 transition-colors mb-1 self-end md:self-auto md:order-2"
             aria-label="Scroll to top"
           >
             <svg

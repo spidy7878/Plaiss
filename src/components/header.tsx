@@ -20,6 +20,7 @@ const NAV_ITEMS: NavItem[] = [
     label: 'Furniture',
     href: '/furniture/nordic-shelf',
     sub: [
+      /*
       {
         heading: 'Living Room Furniture',
         href: '/sofas/solsti',
@@ -174,12 +175,14 @@ const NAV_ITEMS: NavItem[] = [
           { label: 'Top Rated Desks', href: '/furniture/nordic-shelf' },
         ],
       },
+      */
     ],
   },
   {
     label: 'Outdoor',
     href: '/outdoor/eden-lounger',
     sub: [
+      /*
       {
         heading: 'Outdoor Furniture',
         href: '/outdoor/eden-lounger',
@@ -243,12 +246,14 @@ const NAV_ITEMS: NavItem[] = [
           { label: 'Top Rated Fire Pits', href: '/outdoor/eden-lounger' },
         ],
       },
+      */
     ],
   },
   {
     label: 'Plants',
     href: '/plants/terra-fern',
     sub: [
+      /*
       {
         heading: 'Indoor Plants',
         href: '/plants/terra-fern',
@@ -288,12 +293,14 @@ const NAV_ITEMS: NavItem[] = [
           { label: 'Grow Lights', href: '/plants/lumi-cactus' },
         ],
       },
+      */
     ],
   },
   {
     label: 'Lighting',
     href: '/lighting/lumina-pendant',
     sub: [
+      /*
       {
         heading: 'Ceiling Lighting',
         href: '/lighting/lumina-pendant',
@@ -357,12 +364,14 @@ const NAV_ITEMS: NavItem[] = [
           },
         ],
       },
+      */
     ],
   },
   {
     label: 'Decor',
     href: '/decor/aura-mirror',
     sub: [
+      /*
       {
         heading: 'Wall Decor',
         href: '/decor/aura-mirror',
@@ -426,12 +435,14 @@ const NAV_ITEMS: NavItem[] = [
           { label: 'Boho Style', href: '/decor/aura-mirror' },
         ],
       },
+      */
     ],
   },
   {
     label: 'Textiles & Bedding',
     href: '/textiles-bedding/cloud-duvet-set',
     sub: [
+      /*
       {
         heading: 'Bedding',
         href: '/textiles-bedding/cloud-duvet-set',
@@ -500,12 +511,14 @@ const NAV_ITEMS: NavItem[] = [
           },
         ],
       },
+      */
     ],
   },
   {
     label: 'Rugs',
     href: '/rugs/terra-rug',
     sub: [
+      /*
       {
         heading: 'Rugs by Type',
         href: '/rugs/terra-rug',
@@ -548,12 +561,14 @@ const NAV_ITEMS: NavItem[] = [
           { label: 'Natural Fiber Rugs', href: '/rugs/terra-rug' },
         ],
       },
+      */
     ],
   },
   {
     label: 'Kitchen',
     href: '/kitchen/prep-kitchen-island',
     sub: [
+      /*
       {
         heading: 'Kitchen Furniture',
         href: '/kitchen/prep-kitchen-island',
@@ -619,12 +634,14 @@ const NAV_ITEMS: NavItem[] = [
           },
         ],
       },
+      */
     ],
   },
   {
     label: 'Shop by Room',
     href: '/shop-by-room/living-room-bundle',
     sub: [
+      /*
       {
         heading: 'Living Room',
         href: '/shop-by-room/living-room-bundle',
@@ -702,6 +719,7 @@ const NAV_ITEMS: NavItem[] = [
           { label: 'Office Decor', href: '/decor/aura-mirror' },
         ],
       },
+      */
     ],
   },
 ]
@@ -873,7 +891,7 @@ export function Header() {
                   }}
                 >
                   <Link
-                    href={item.href}
+                    href={`/${item.href.split('/')[1]}`}
                     className={`relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-black after:transition-all after:duration-300 hover:after:w-full hover:text-black transition-colors px-2 py-1 whitespace-nowrap ${
                       hovered === item.label ? 'text-blue-600' : ''
                     }`}
@@ -1007,7 +1025,7 @@ export function Header() {
           {NAV_ITEMS.map((item) => (
             <div key={item.label} className="flex flex-col">
               <Link
-                href={item.href}
+                href={`/${item.href.split('/')[1]}`}
                 onClick={() => setMobileOpen(false)}
                 className="text-sm font-normal text-black/90 hover:text-black px-3 py-3 border-b border-black/5 transition-colors"
               >
