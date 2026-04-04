@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { GlassyModal } from './GlassyModal'
+import { toTitleCase } from '@/lib/product-types'
 
 type SubItem = { label: string; href: string; isSale?: boolean }
 type SubCategory = {
@@ -730,6 +731,9 @@ export function Header() {
   )
   const pathname = usePathname()
   const [hovered, setHovered] = useState<string | null>(null)
+  const [categories, setCategories] = useState<
+    { label: string; slug: string }[]
+  >([])
   const headerRef = useRef<HTMLElement>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [headerBottom, setHeaderBottom] = useState<number>(80)
@@ -773,6 +777,21 @@ export function Header() {
     }
     nav.addEventListener('wheel', handleWheel, { passive: false })
     return () => nav.removeEventListener('wheel', handleWheel)
+  }, [])
+
+  // Fetch categories for dynamic nav
+  useEffect(() => {
+    let mounted = true
+    fetch('/api/categories')
+      .then((r) => r.json())
+      .then((data) => {
+        if (!mounted) return
+        if (Array.isArray(data)) setCategories(data)
+      })
+      .catch(() => {})
+    return () => {
+      mounted = false
+    }
   }, [])
 
   useEffect(() => {
@@ -873,7 +892,14 @@ export function Header() {
             onMouseLeave={onMouseUpOrLeave}
           >
             <div className="flex items-center gap-5 xl:gap-7 text-sm font-normal text-black/90 whitespace-nowrap px-6">
-              {NAV_ITEMS.map((item) => (
+              {(categories.length > 0
+                ? categories.map((c) => ({
+                    label: toTitleCase(c.slug),
+                    href: `/${c.slug}`,
+                    sub: [],
+                  }))
+                : NAV_ITEMS
+              ).map((item) => (
                 <div
                   key={item.label}
                   className="relative flex flex-col items-center shrink-0"
@@ -891,7 +917,7 @@ export function Header() {
                   }}
                 >
                   <Link
-                    href={`/${item.href.split('/')[1]}`}
+                    href={item.href}
                     className={`relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-black after:transition-all after:duration-300 hover:after:w-full hover:text-black transition-colors px-2 py-1 whitespace-nowrap ${
                       hovered === item.label ? 'text-blue-600' : ''
                     }`}

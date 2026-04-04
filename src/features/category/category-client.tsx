@@ -98,7 +98,7 @@ function ProductCard({ product }: { product: Product }) {
           </span>
         )}
         <img
-          src={product.image}
+          src={product.images?.[0] ?? product.image}
           alt={product.name}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
@@ -113,9 +113,9 @@ function ProductCard({ product }: { product: Product }) {
         </p>
         {/* Color swatches */}
         <div className="flex items-center gap-1.5 mt-1">
-          {product.colors.map((c) => (
+          {product.colors.map((c, i) => (
             <span
-              key={c.name}
+              key={`${c.hex}-${i}`}
               title={c.name}
               className="w-5 h-5 rounded-sm border border-black/20 inline-block"
               style={{ backgroundColor: c.hex }}

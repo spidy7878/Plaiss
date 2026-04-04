@@ -375,7 +375,7 @@ export const ImageSearchModal: React.FC<ImageSearchModalProps> = ({
                                 >
                                   <div className="aspect-square bg-[#f0eeeb] overflow-hidden">
                                     <img
-                                      src={product.image}
+                                      src={product.images?.[0] ?? product.image}
                                       alt={product.name}
                                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                     />

@@ -1,20 +1,5 @@
 [
   {
-    "id": 1,
-    "name": "SOLSTI",
-    "price": 1200,
-    "colors": [
-      {
-        "hex": "#D4C5A9",
-        "name": "Cream"
-      }
-    ],
-    "image": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80",
-    "isNew": false,
-    "category": "sofas",
-    "description": "I'm a product description. I'm a great place to add more details about your product such as sizing, material, care instructions and cleaning instructions."
-  },
-  {
     "id": 2,
     "name": "PUFFER",
     "price": 1200,
@@ -26,21 +11,6 @@
     ],
     "image": "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=900&q=80",
     "isNew": true,
-    "category": "sofas",
-    "description": "I'm a product description. I'm a great place to add more details about your product such as sizing, material, care instructions and cleaning instructions."
-  },
-  {
-    "id": 3,
-    "name": "MELO",
-    "price": 1000,
-    "colors": [
-      {
-        "hex": "#9E9E9E",
-        "name": "Gray"
-      }
-    ],
-    "image": "https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=900&q=80",
-    "isNew": false,
     "category": "sofas",
     "description": "I'm a product description. I'm a great place to add more details about your product such as sizing, material, care instructions and cleaning instructions."
   },
@@ -226,8 +196,14 @@
     "name": "NORDIC SHELF",
     "price": 890,
     "colors": [
-      { "hex": "#D4C5A9", "name": "Oak" },
-      { "hex": "#1a1a1a", "name": "Black" }
+      {
+        "hex": "#D4C5A9",
+        "name": "Oak"
+      },
+      {
+        "hex": "#1a1a1a",
+        "name": "Black"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80",
     "isNew": true,
@@ -239,8 +215,14 @@
     "name": "EDEN LOUNGER",
     "price": 1350,
     "colors": [
-      { "hex": "#5A7A5A", "name": "Sage" },
-      { "hex": "#C4A092", "name": "Terracotta" }
+      {
+        "hex": "#5A7A5A",
+        "name": "Sage"
+      },
+      {
+        "hex": "#C4A092",
+        "name": "Terracotta"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1600210491892-03d54078ff59?w=900&q=80",
     "isNew": true,
@@ -252,8 +234,14 @@
     "name": "LUMINA PENDANT",
     "price": 420,
     "colors": [
-      { "hex": "#C0A060", "name": "Brass" },
-      { "hex": "#F5F5F0", "name": "White" }
+      {
+        "hex": "#C0A060",
+        "name": "Brass"
+      },
+      {
+        "hex": "#F5F5F0",
+        "name": "White"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=900&q=80",
     "isNew": false,
@@ -265,8 +253,14 @@
     "name": "AURA MIRROR",
     "price": 310,
     "colors": [
-      { "hex": "#C0A060", "name": "Gold" },
-      { "hex": "#9E9E9E", "name": "Silver" }
+      {
+        "hex": "#C0A060",
+        "name": "Gold"
+      },
+      {
+        "hex": "#9E9E9E",
+        "name": "Silver"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80",
     "isNew": false,
@@ -278,9 +272,18 @@
     "name": "CLOUD DUVET SET",
     "price": 185,
     "colors": [
-      { "hex": "#F5F5F0", "name": "White" },
-      { "hex": "#D4C5A9", "name": "Linen" },
-      { "hex": "#9E9E9E", "name": "Gray" }
+      {
+        "hex": "#F5F5F0",
+        "name": "White"
+      },
+      {
+        "hex": "#D4C5A9",
+        "name": "Linen"
+      },
+      {
+        "hex": "#9E9E9E",
+        "name": "Gray"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=900&q=80",
     "isNew": true,
@@ -292,8 +295,14 @@
     "name": "TERRA RUG",
     "price": 275,
     "colors": [
-      { "hex": "#C4A092", "name": "Rust" },
-      { "hex": "#D4C5A9", "name": "Sand" }
+      {
+        "hex": "#C4A092",
+        "name": "Rust"
+      },
+      {
+        "hex": "#D4C5A9",
+        "name": "Sand"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80",
     "isNew": false,
@@ -305,8 +314,14 @@
     "name": "PREP KITCHEN ISLAND",
     "price": 640,
     "colors": [
-      { "hex": "#D4C5A9", "name": "Maple" },
-      { "hex": "#1a1a1a", "name": "Matte Black" }
+      {
+        "hex": "#D4C5A9",
+        "name": "Maple"
+      },
+      {
+        "hex": "#1a1a1a",
+        "name": "Matte Black"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=900&q=80",
     "isNew": true,
@@ -318,8 +333,14 @@
     "name": "STACK BOOKCASE",
     "price": 490,
     "colors": [
-      { "hex": "#D4C5A9", "name": "Oak" },
-      { "hex": "#F5F5F0", "name": "White" }
+      {
+        "hex": "#D4C5A9",
+        "name": "Oak"
+      },
+      {
+        "hex": "#F5F5F0",
+        "name": "White"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=900&q=80",
     "isNew": false,
@@ -331,9 +352,18 @@
     "name": "DREAMY KIDS BED",
     "price": 720,
     "colors": [
-      { "hex": "#F5F5F0", "name": "White" },
-      { "hex": "#2C9ED4", "name": "Blue" },
-      { "hex": "#FF8FAB", "name": "Pink" }
+      {
+        "hex": "#F5F5F0",
+        "name": "White"
+      },
+      {
+        "hex": "#2C9ED4",
+        "name": "Blue"
+      },
+      {
+        "hex": "#FF8FAB",
+        "name": "Pink"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=900&q=80",
     "isNew": true,
@@ -345,9 +375,18 @@
     "name": "PLANK FLOOR TILE",
     "price": 95,
     "colors": [
-      { "hex": "#D4C5A9", "name": "Light Oak" },
-      { "hex": "#8B6914", "name": "Walnut" },
-      { "hex": "#9E9E9E", "name": "Ash Gray" }
+      {
+        "hex": "#D4C5A9",
+        "name": "Light Oak"
+      },
+      {
+        "hex": "#8B6914",
+        "name": "Walnut"
+      },
+      {
+        "hex": "#9E9E9E",
+        "name": "Ash Gray"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=900&q=80",
     "isNew": false,
@@ -359,8 +398,14 @@
     "name": "COZY PET BED",
     "price": 120,
     "colors": [
-      { "hex": "#D4C5A9", "name": "Beige" },
-      { "hex": "#9E9E9E", "name": "Gray" }
+      {
+        "hex": "#D4C5A9",
+        "name": "Beige"
+      },
+      {
+        "hex": "#9E9E9E",
+        "name": "Gray"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=900&q=80",
     "isNew": false,
@@ -372,8 +417,14 @@
     "name": "FESTIVE TREE SET",
     "price": 155,
     "colors": [
-      { "hex": "#2C6B3A", "name": "Forest Green" },
-      { "hex": "#F5F5F0", "name": "Snow White" }
+      {
+        "hex": "#2C6B3A",
+        "name": "Forest Green"
+      },
+      {
+        "hex": "#F5F5F0",
+        "name": "Snow White"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1544894079-e81a9eb7d791?w=900&q=80",
     "isNew": true,
@@ -385,8 +436,14 @@
     "name": "LIVING ROOM BUNDLE",
     "price": 2400,
     "colors": [
-      { "hex": "#D4C5A9", "name": "Natural" },
-      { "hex": "#1a1a1a", "name": "Charcoal" }
+      {
+        "hex": "#D4C5A9",
+        "name": "Natural"
+      },
+      {
+        "hex": "#1a1a1a",
+        "name": "Charcoal"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80",
     "isNew": true,
@@ -398,8 +455,14 @@
     "name": "TERRA FERN",
     "price": 35,
     "colors": [
-      { "hex": "#4A7C59", "name": "Forest Green" },
-      { "hex": "#8FBC8F", "name": "Light Green" }
+      {
+        "hex": "#4A7C59",
+        "name": "Forest Green"
+      },
+      {
+        "hex": "#8FBC8F",
+        "name": "Light Green"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1637967886160-fd78dc3ce3f5?w=900&q=80",
     "isNew": true,
@@ -411,8 +474,14 @@
     "name": "LUMI CACTUS",
     "price": 22,
     "colors": [
-      { "hex": "#5A8C5A", "name": "Cactus Green" },
-      { "hex": "#C4A092", "name": "Desert Sand" }
+      {
+        "hex": "#5A8C5A",
+        "name": "Cactus Green"
+      },
+      {
+        "hex": "#C4A092",
+        "name": "Desert Sand"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=900&q=80",
     "isNew": false,
@@ -424,8 +493,14 @@
     "name": "MONSTERA LUXE",
     "price": 89,
     "colors": [
-      { "hex": "#2D5A27", "name": "Deep Green" },
-      { "hex": "#6B8F5E", "name": "Sage" }
+      {
+        "hex": "#2D5A27",
+        "name": "Deep Green"
+      },
+      {
+        "hex": "#6B8F5E",
+        "name": "Sage"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=900&q=80",
     "isNew": true,
@@ -436,7 +511,12 @@
     "id": 31,
     "name": "ZZ SHIELD",
     "price": 42,
-    "colors": [{ "hex": "#2D5016", "name": "Dark Green" }],
+    "colors": [
+      {
+        "hex": "#2D5016",
+        "name": "Dark Green"
+      }
+    ],
     "image": "https://images.unsplash.com/photo-1572688484438-313a6e50c333?w=900&q=80",
     "isNew": false,
     "category": "plants",
@@ -447,8 +527,14 @@
     "name": "STRING PEARL",
     "price": 28,
     "colors": [
-      { "hex": "#7DB87D", "name": "Jade Green" },
-      { "hex": "#C4A092", "name": "Terracotta" }
+      {
+        "hex": "#7DB87D",
+        "name": "Jade Green"
+      },
+      {
+        "hex": "#C4A092",
+        "name": "Terracotta"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1611735341450-74d61e660ad2?w=900&q=80",
     "isNew": true,
@@ -460,13 +546,38 @@
     "name": "CLAY PLANTER",
     "price": 45,
     "colors": [
-      { "hex": "#C4A092", "name": "Terracotta" },
-      { "hex": "#F5F5F0", "name": "White" },
-      { "hex": "#1a1a1a", "name": "Matte Black" }
+      {
+        "hex": "#C4A092",
+        "name": "Terracotta"
+      },
+      {
+        "hex": "#F5F5F0",
+        "name": "White"
+      },
+      {
+        "hex": "#1a1a1a",
+        "name": "Matte Black"
+      }
     ],
     "image": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=900&q=80",
     "isNew": false,
     "category": "plants",
     "description": "A hand-thrown ceramic planter with drainage hole and matching saucer. Available in three finishes to complement any interior style."
+  },
+  {
+    "id": 34,
+    "name": "CASA ESTER 2 SEATER FABRIC SOFA",
+    "price": 1249,
+    "colors": [],
+    "images": [
+      "https://www.leekes.co.uk/media/catalog/product/cache/821559ab99794397508c9f660482a67f/1/3/1356654_1l.jpg",
+      "https://www.leekes.co.uk/media/catalog/product/cache/a2fa81b81315c0a153abaae773f7209c/1/3/1356654_l.jpg"
+    ],
+    "image": "https://www.leekes.co.uk/media/catalog/product/cache/821559ab99794397508c9f660482a67f/1/3/1356654_1l.jpg",
+    "isNew": true,
+    "category": "furniture",
+    "description": "A sleek Scandinavian-inspired shelf that blends minimalist design with practical storage. Perfect for any living space.",
+    "sellerUrl": "https://www.leekes.co.uk/casa-ester-2-seater-fabric-sofa",
+    "info": "SKU 1356654\n\nThe Casa Ester 2 seater fabric sofa is a beautifully designed piece that perfectly blends traditional elegance with modern comfort, making it a charming and inviting addition to any living space. Its deep seating and gently angled arms create a welcoming environment, allowing you to relax in style while enjoying a sense of support and ease. Two scatter cushions enhance the sofa’s comfort and versatility, offering the ability to adjust them for personalised lounging and creating a relaxed, casual look that complements its classic design.\nThe mid height back provides structured support while maintaining an approachable, cosy feel, and is finished with subtle button detailing that adds a touch of refined craftsmanship. The seat cushions feature a combination of foam and fibre wrap, delivering a perfect balance of softness and resilience that ensures lasting comfort while maintaining the sofa’s shape and structure. This thoughtful construction makes the sofa ideal for daily use while providing a luxurious, cushioned seating experience.\nGenerously proportioned, the sofa’s large scale design and gently curved back frame give it a commanding yet inviting presence, making it a standout feature in any traditional or transitional living room. Traditional wooden feet lift the sofa off the floor, giving it a light and elevated appearance that enhances its elegant profile while complementing the overall classic aesthetic.\nWith its blend of plush comfort, refined detailing, and timeless design, the Casa Ester 2 seater fabric sofa offers both style and functionality. Its deep seating, angled arms, and scatter cushions create a sophisticated yet relaxed feel, while the curved back and subtle button detailing bring an added layer of character. Designed to be both visually striking and exceptionally comfortable, this sofa provides a warm and welcoming centrepiece for any home, combining traditional charm with everyday practicality."
   }
 ]

@@ -170,7 +170,7 @@ export function HeroSearchBar() {
                     className="w-full text-left px-3 py-2 text-sm text-black hover:bg-black/5 rounded-lg transition-colors flex items-center gap-3"
                   >
                     <img
-                      src={product.image}
+                      src={product.images?.[0] ?? product.image}
                       alt={product.name}
                       className="w-8 h-8 rounded object-cover border border-black/10"
                     />
