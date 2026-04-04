@@ -43,28 +43,48 @@ export async function POST(request: Request) {
     const body = await request.json()
     const products = await readProducts()
 
-    // Validate required fields
-    const required = ['name', 'price', 'category', 'image'] as const
-    for (const field of required) {
-      if (!body[field]) {
-        return NextResponse.json(
-          { error: `Missing required field: ${field}` },
-          { status: 400 }
-        )
-      }
+    // Validate required fields: name, price, category, and at least one image
+    if (!body.name) {
+      return NextResponse.json(
+        { error: 'Missing required field: name' },
+        { status: 400 }
+      )
+    }
+    if (body.price === undefined || body.price === null) {
+      return NextResponse.json(
+        { error: 'Missing required field: price' },
+        { status: 400 }
+      )
+    }
+    if (!body.category) {
+      return NextResponse.json(
+        { error: 'Missing required field: category' },
+        { status: 400 }
+      )
+    }
+    const hasImage = (body.images && body.images.length > 0) || body.image
+    if (!hasImage) {
+      return NextResponse.json(
+        { error: 'Missing required field: image or images' },
+        { status: 400 }
+      )
     }
 
     const newProduct: Product = {
       id: products.length > 0 ? Math.max(...products.map((p) => p.id)) + 1 : 1,
       name: body.name.toUpperCase(),
       price: Number(body.price),
-      colors: body.colors || [{ hex: '#9E9E9E', name: 'Gray' }],
-      image: body.image,
+      colors: body.colors ?? [],
+      // support `images` (array) and fall back to single `image`
+      images: body.images || (body.image ? [body.image] : []),
+      image: body.image || (body.images && body.images[0]) || '',
       isNew: body.isNew ?? false,
       category: body.category,
       description:
         body.description ||
         "I'm a product description. I'm a great place to add more details about your product such as sizing, material, care instructions and cleaning instructions.",
+      info: body.info || '',
+      sellerUrl: body.sellerUrl || '',
     }
 
     products.push(newProduct)

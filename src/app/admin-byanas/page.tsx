@@ -4,18 +4,22 @@ import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { Plus, Pencil, Trash2, X, ArrowLeft, Loader2 } from 'lucide-react'
 import type { Product } from '@/lib/product-types'
+import { toTitleCase } from '@/lib/product-types'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type ProductFormData = Omit<Product, 'id'>
-
 const EMPTY_FORM: ProductFormData = {
   name: '',
   price: 0,
-  colors: [{ hex: '#9E9E9E', name: 'Gray' }],
+  colors: [],
+  // start with no images; admin can add multiple
+  images: [],
   image: '',
   isNew: false,
   category: '',
   description: '',
+  info: '',
+  sellerUrl: '',
 }
 
 // ─── Admin Page ───────────────────────────────────────────────────────────────
@@ -62,7 +66,10 @@ export default function AdminPage() {
       name: product.name,
       price: product.price,
       colors: product.colors,
+      images: product.images ?? (product.image ? [product.image] : []),
       image: product.image,
+      sellerUrl: product.sellerUrl ?? '',
+      info: product.info ?? '',
       isNew: product.isNew,
       category: product.category,
       description: product.description ?? '',
@@ -154,10 +161,35 @@ export default function AdminPage() {
     }))
   }
 
+  // ── Image management ──
+  function addImage() {
+    setFormData((prev) => ({
+      ...prev,
+      images: [...(prev.images || []), ''],
+    }))
+  }
+
+  function removeImage(index: number) {
+    setFormData((prev) => ({
+      ...prev,
+      images: (prev.images || []).filter((_, i) => i !== index),
+    }))
+  }
+
+  function updateImage(index: number, value: string) {
+    setFormData((prev) => ({
+      ...prev,
+      images: (prev.images || []).map((img, i) => (i === index ? value : img)),
+      // keep `image` in sync with first image for backward compatibility
+      image: index === 0 ? value : prev.image,
+    }))
+  }
+
   // ── Unique categories from existing products ──
   const existingCategories = Array.from(
     new Set(products.map((p) => p.category))
   )
+  const [creatingCategory, setCreatingCategory] = useState(false)
 
   const showForm = isCreating || editingProduct !== null
 
@@ -248,30 +280,48 @@ export default function AdminPage() {
                     <label className="block text-sm font-medium text-gray-700 mb-1.5">
                       Category <span className="text-red-500">*</span>
                     </label>
-                    <input
-                      type="text"
-                      required
-                      list="category-suggestions"
-                      value={formData.category}
-                      onChange={(e) =>
-                        setFormData((p) => ({
-                          ...p,
-                          category: e.target.value
-                            .toLowerCase()
-                            .replace(/\s+/g, '-'),
-                        }))
-                      }
-                      placeholder="e.g. sofas, tables"
-                      className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors"
-                    />
-                    <datalist id="category-suggestions">
-                      {existingCategories.map((c) => (
-                        <option key={c} value={c} />
-                      ))}
-                    </datalist>
-                    <p className="text-xs text-gray-400 mt-1">
-                      Type an existing category or create a new one
-                    </p>
+                    <div className="flex flex-col gap-2">
+                      <select
+                        value={creatingCategory ? '__new__' : formData.category}
+                        onChange={(e) => {
+                          const v = e.target.value
+                          if (v === '__new__') {
+                            setCreatingCategory(true)
+                            setFormData((p) => ({ ...p, category: '' }))
+                          } else {
+                            setCreatingCategory(false)
+                            setFormData((p) => ({ ...p, category: v }))
+                          }
+                        }}
+                        className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors bg-white"
+                      >
+                        <option value="">Select category…</option>
+                        {existingCategories.map((c) => (
+                          <option key={c} value={c}>
+                            {toTitleCase(c)}
+                          </option>
+                        ))}
+                        <option value="__new__">Create new category</option>
+                      </select>
+
+                      {creatingCategory && (
+                        <input
+                          type="text"
+                          required
+                          value={formData.category}
+                          onChange={(e) =>
+                            setFormData((p) => ({
+                              ...p,
+                              category: e.target.value
+                                .toLowerCase()
+                                .replace(/\s+/g, '-'),
+                            }))
+                          }
+                          placeholder="e.g. sofas, tables"
+                          className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors"
+                        />
+                      )}
+                    </div>
                   </div>
 
                   <div>
@@ -295,34 +345,79 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                {/* Image URL */}
+                {/* Images (multiple) */}
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block text-sm font-medium text-gray-700">
+                      Images <span className="text-red-500">*</span>
+                    </label>
+                    <button
+                      type="button"
+                      onClick={addImage}
+                      className="text-xs text-black hover:underline flex items-center gap-1"
+                    >
+                      <Plus className="w-3 h-3" />
+                      Add image
+                    </button>
+                  </div>
+                  <div className="space-y-2">
+                    {(formData.images || []).map((img, i) => (
+                      <div key={i} className="flex items-center gap-2">
+                        <input
+                          type="url"
+                          required={i === 0}
+                          value={img}
+                          onChange={(e) => updateImage(i, e.target.value)}
+                          placeholder="https://images.unsplash.com/..."
+                          className="flex-1 border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeImage(i)}
+                          className="text-gray-400 hover:text-red-500 transition-colors"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                        {img && (
+                          <div className="w-16 h-16 bg-gray-100 rounded overflow-hidden">
+                            <img
+                              src={img}
+                              alt={`Preview ${i + 1}`}
+                              className="w-full h-full object-cover"
+                              onError={(e) =>
+                                ((e.target as HTMLImageElement).style.display =
+                                  'none')
+                              }
+                            />
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                    {(formData.images || []).length === 0 && (
+                      <p className="text-xs text-gray-400">
+                        No images yet — add at least one.
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Seller URL */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                    Image URL <span className="text-red-500">*</span>
+                    Seller URL
                   </label>
                   <input
                     type="url"
-                    required
-                    value={formData.image}
+                    value={formData.sellerUrl}
                     onChange={(e) =>
-                      setFormData((p) => ({ ...p, image: e.target.value }))
+                      setFormData((p) => ({ ...p, sellerUrl: e.target.value }))
                     }
-                    placeholder="https://images.unsplash.com/..."
+                    placeholder="https://seller.example.com/product"
                     className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors"
                   />
-                  {formData.image && (
-                    <div className="mt-2 w-24 h-24 bg-gray-100 rounded-lg overflow-hidden">
-                      <img
-                        src={formData.image}
-                        alt="Preview"
-                        className="w-full h-full object-cover"
-                        onError={(e) =>
-                          ((e.target as HTMLImageElement).style.display =
-                            'none')
-                        }
-                      />
-                    </div>
-                  )}
+                  <p className="text-xs text-gray-400 mt-1">
+                    Optional external link for Go To Seller&apos;s Site button.
+                  </p>
                 </div>
 
                 {/* Description */}
@@ -340,6 +435,22 @@ export default function AdminPage() {
                     }
                     rows={3}
                     placeholder="Product description..."
+                    className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors resize-none"
+                  />
+                </div>
+
+                {/* Product Info */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                    Product Info
+                  </label>
+                  <textarea
+                    value={formData.info}
+                    onChange={(e) =>
+                      setFormData((p) => ({ ...p, info: e.target.value }))
+                    }
+                    rows={2}
+                    placeholder="Additional product info (e.g. material, dimensions, SKU)..."
                     className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors resize-none"
                   />
                 </div>
@@ -379,15 +490,13 @@ export default function AdminPage() {
                           placeholder="Color name"
                           className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors"
                         />
-                        {formData.colors.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => removeColor(i)}
-                            className="text-gray-400 hover:text-red-500 transition-colors"
-                          >
-                            <X className="w-4 h-4" />
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => removeColor(i)}
+                          className="text-gray-400 hover:text-red-500 transition-colors"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
                       </div>
                     ))}
                   </div>
@@ -482,7 +591,7 @@ export default function AdminPage() {
                       <td className="px-4 py-3">
                         <div className="w-12 h-12 bg-gray-100 rounded overflow-hidden">
                           <img
-                            src={product.image}
+                            src={product.images?.[0] ?? product.image}
                             alt={product.name}
                             className="w-full h-full object-cover"
                           />

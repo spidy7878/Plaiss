@@ -6,10 +6,16 @@ export type Product = {
   name: string
   price: number
   colors: { hex: string; name: string }[]
-  image: string
+  // `images` supports multiple photos. Keep `image` for backwards compatibility
+  images?: string[]
+  image?: string
   isNew: boolean
   category: string
   description?: string
+  // Additional product info entered via the admin UI
+  info?: string
+  // Optional external seller URL to navigate users to the seller's site
+  sellerUrl?: string
 }
 
 export type Category = {

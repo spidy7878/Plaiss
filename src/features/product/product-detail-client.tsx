@@ -91,7 +91,7 @@ function RelatedProductCard({ product }: { product: Product }) {
           </span>
         )}
         <img
-          src={product.image}
+          src={product.images?.[0] ?? product.image}
           alt={product.name}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
@@ -198,11 +198,21 @@ export function ProductDetailClient({
   product: Product
   relatedProducts: Product[]
 }) {
-  const [selectedColor, setSelectedColor] = useState(product.colors[0].hex)
+  const [selectedColor, setSelectedColor] = useState(
+    (product.colors && product.colors.length > 0 && product.colors[0].hex) || ''
+  )
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0)
   const [quantity, setQuantity] = useState(1)
   const [wishlisted, setWishlisted] = useState(false)
 
   const categoryLabel = toTitleCase(product.category)
+
+  // Reset selected image when product changes.
+  // Use async update to avoid triggering synchronous setState inside an effect
+  useEffect(() => {
+    const t = setTimeout(() => setSelectedImageIndex(0), 0)
+    return () => clearTimeout(t)
+  }, [product.id])
 
   return (
     <>
@@ -227,22 +237,48 @@ export function ProductDetailClient({
         <div className="flex flex-col md:flex-row gap-8 md:gap-14 lg:gap-20">
           {/* Left – Image */}
           <div className="w-full md:w-[55%] flex flex-col gap-3">
-            <div className="w-full aspect-square bg-[#f0eeeb] overflow-hidden border border-black">
+            <div className="w-full aspect-square bg-[#f0eeeb] overflow-hidden border border-black relative">
+              {product.isNew && (
+                <span className="absolute top-3 left-3 z-10 bg-[#d4f000] text-black text-xs font-semibold px-3 py-1 rounded-full border border-black/10">
+                  NEW
+                </span>
+              )}
               <img
-                src={product.image}
+                src={
+                  (product.images && product.images.length > 0
+                    ? product.images[selectedImageIndex]
+                    : product.image) || ''
+                }
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
             </div>
             {/* Thumbnail strip */}
             <div className="flex gap-2">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-[#f0eeeb] overflow-hidden border-2 border-black cursor-pointer">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              {(product.images && product.images.length > 0
+                ? product.images
+                : product.image
+                  ? [product.image]
+                  : []
+              ).map((img, idx) => {
+                const isSelected = idx === selectedImageIndex
+                return (
+                  <button
+                    key={idx}
+                    onClick={() => setSelectedImageIndex(idx)}
+                    className={`w-16 h-16 sm:w-20 sm:h-20 bg-[#f0eeeb] overflow-hidden border-2 cursor-pointer ${
+                      isSelected ? 'border-black' : 'border-black'
+                    }`}
+                    aria-label={`Show image ${idx + 1}`}
+                  >
+                    <img
+                      src={img}
+                      alt={`${product.name} ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                )
+              })}
             </div>
           </div>
 
@@ -254,7 +290,7 @@ export function ProductDetailClient({
             </h1>
 
             {/* Price */}
-            <p className="text-lg text-black mb-5">
+            <p className="text-2xl md:text-3xl font-semibold text-emerald-600 mb-5">
               £{product.price.toLocaleString('en-GB')}.00
             </p>
 
@@ -309,9 +345,20 @@ export function ProductDetailClient({
 
             {/* CTA Button and Like - Centered Row */}
             <div className="flex justify-center items-center gap-4 mb-8">
-              <button className="bg-black text-white px-6 md:px-8 py-2.5 rounded-full text-sm font-semibold tracking-wide hover:bg-lime-300 hover:text-black hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">
-                Go To Seller&apos;s Site
-              </button>
+              {product.sellerUrl ? (
+                <a
+                  href={product.sellerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-black text-white px-6 md:px-8 py-2.5 rounded-full text-sm font-semibold tracking-wide hover:bg-lime-300 hover:text-black hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg"
+                >
+                  Go To Seller&apos;s Site
+                </a>
+              ) : (
+                <button className="bg-black text-white px-6 md:px-8 py-2.5 rounded-full text-sm font-semibold tracking-wide opacity-60 cursor-default">
+                  Go To Seller&apos;s Site
+                </button>
+              )}
               <button
                 onClick={() => setWishlisted((v) => !v)}
                 aria-label="Add to wishlist"
@@ -328,12 +375,11 @@ export function ProductDetailClient({
             {/* Accordions */}
             <div>
               <AccordionItem title="Product Info" defaultOpen>
-                <p>
-                  I&apos;m a product detail. I&apos;m a great place to add more
-                  information about your product such as sizing, material, care
-                  and cleaning instructions. This is also a great space to write
-                  what makes this product special and how your customers can
-                  benefit from this item.
+                <p className="whitespace-pre-wrap">
+                  {product.info && product.info.trim().length > 0
+                    ? product.info
+                    : product.description ||
+                      "I'm a product detail. I'm a great place to add more information about your product such as sizing, material, care and cleaning instructions. This is also a great space to write what makes this product special and how your customers can benefit from this item."}
                 </p>
               </AccordionItem>
               <AccordionItem title="Return &amp; Refund Policy">

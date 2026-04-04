@@ -58,10 +58,22 @@ export async function PUT(
       price:
         body.price !== undefined ? Number(body.price) : products[index].price,
       colors: body.colors ?? products[index].colors,
-      image: body.image ?? products[index].image,
+      // support images array with fallback to image
+      images:
+        body.images ??
+        products[index].images ??
+        (body.image
+          ? [body.image]
+          : products[index].image
+            ? [products[index].image]
+            : []),
+      image:
+        body.image ?? (body.images && body.images[0]) ?? products[index].image,
       isNew: body.isNew !== undefined ? body.isNew : products[index].isNew,
       category: body.category ?? products[index].category,
       description: body.description ?? products[index].description,
+      info: body.info ?? products[index].info,
+      sellerUrl: body.sellerUrl ?? products[index].sellerUrl,
     }
 
     products[index] = updated

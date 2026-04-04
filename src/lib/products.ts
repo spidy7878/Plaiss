@@ -52,13 +52,31 @@ export async function getRelatedProducts(
  * Get all unique category slugs derived from products.
  */
 export async function getAllCategories(): Promise<Category[]> {
-  const products = await getAllProducts()
-  const slugSet = new Set(products.map((p) => p.category))
-  return [
-    { label: 'All Products', slug: 'all-products' },
-    ...Array.from(slugSet).map((slug) => ({
-      label: toTitleCase(slug),
-      slug,
-    })),
+  // Desired ordered categories for the site's navigation.
+  // Note: map friendly display labels to the actual product category slugs.
+  const ordered: { slug: string; label?: string }[] = [
+    { slug: 'all-products', label: 'All Products' },
+    { slug: 'furniture' },
+    { slug: 'outdoor' },
+    { slug: 'plants' },
+    { slug: 'lighting', label: 'Lighting' },
+    { slug: 'decor' },
+    { slug: 'textiles-bedding', label: 'Textiles & Bedding' },
+    { slug: 'rugs' },
+    { slug: 'kitchen' },
+    { slug: 'shop-by-room', label: 'Shop By Room' },
   ]
+
+  // Read products to know which category slugs exist (keeps links functional).
+  const products = await getAllProducts()
+  const available = new Set(products.map((p) => p.category))
+
+  // Always include 'all-products' first, then include only categories from the
+  // ordered list so the header shows exactly the items you asked for.
+  return ordered
+    .filter((item) => item.slug === 'all-products' || available.has(item.slug))
+    .map((item) => ({
+      label: item.label ?? toTitleCase(item.slug),
+      slug: item.slug,
+    }))
 }
