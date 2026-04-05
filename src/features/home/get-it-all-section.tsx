@@ -1,12 +1,12 @@
 const CATEGORIES = [
-  { label: 'Wardrobe', image: '/images/7.png' },
-  { label: 'Tools', image: '/images/8.png' },
-  { label: 'Beds', image: '/images/6.png' },
+  { label: 'Furniture', image: '/images/4.png' },
+  { label: 'Outdoor', image: '/images/8.png' },
   { label: 'Plants', image: '/images/10.avif' },
-  { label: 'Chairs', image: '/images/3.png' },
-  { label: 'Dining', image: '/images/11.avif' },
-  { label: 'Couches', image: '/images/4.png' },
-  { label: 'TV Top', image: '/images/9.png' },
+  { label: 'Lighting', image: '/images/lightning.png' },
+  { label: 'Decor', image: '/images/decor.png' },
+  { label: 'Textiles Bedding', image: '/images/6.png' },
+  { label: 'Rugs', image: '/images/10.png' },
+  { label: 'Kitchen', image: '/images/12.png' },
 ]
 
 export function GetItAllSection() {
@@ -17,8 +17,9 @@ export function GetItAllSection() {
           Get it all here
         </h2>
         <p className="text-base text-black/70 max-w-xl mx-auto">
-          This is the space to introduce the business&apos;s team and what makes
-          it special.
+          Shopping for your space should feel as real as living in it. With
+          advanced visualization, you can now see exactly how your selections
+          fit, look, and feel — before you commit
         </p>
       </div>
 

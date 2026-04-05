@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 // Small SVG icon components used by the feature cards
@@ -106,6 +106,15 @@ export function EngineSection() {
   const [submitted, setSubmitted] = useState(false)
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current
+        .play()
+        .catch((e) => console.log('Video autoplay blocked:', e))
+    }
+  }, [])
 
   const validateEmail = (val: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)
 
@@ -163,10 +172,15 @@ export function EngineSection() {
                   See Plaiss in action
                 </h2>
 
-                <img
-                  src="/images/engine.avif"
-                  alt="Plaiss demo"
-                  className="w-full rounded-lg mb-6 shadow-xl border border-white/5 max-w-lg"
+                <video
+                  ref={videoRef}
+                  src="/videos/download.mp4"
+                  className="w-full aspect-auto rounded-lg mb-6 shadow-xl border border-white/5"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
                 />
 
                 <p className="text-sm text-white/80 max-w-xl leading-relaxed mb-6 text-center">
@@ -188,7 +202,7 @@ export function EngineSection() {
               </div>
 
               {/* Right column: four feature cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-16 lg:mt-24">
                 <Card
                   title="Capture Your Room"
                   desc="Take a photo of your space and let us understand your style and requirements instantly."

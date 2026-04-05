@@ -190,7 +190,7 @@ export function FooterSection() {
           </div>
 
           {/* Contact */}
-          <div className="flex flex-col gap-2 text-white text-sm font-light mb-1 md:absolute md:top-0 md:right-[26%] md:text-right md:items-end">
+          <div className="flex flex-col gap-2 text-white text-sm font-light mb-1 md:absolute md:top-0 md:right-8 md:text-right md:items-end">
             <p className="text-xl font-normal mb-1">Address</p>
             {/* <p>contact@plaiss.com</p> */}
             <p>
@@ -202,31 +202,60 @@ export function FooterSection() {
             </p>
           </div>
 
-          {/* Scroll to top */}
-          <button
-            onClick={scrollToTop}
-            className="w-12 h-12 rounded-full border border-white/60 flex items-center justify-center text-white hover:bg-white/10 transition-colors mb-1 self-end md:self-auto md:order-2"
-            aria-label="Scroll to top"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M12 19V5M5 12l7-7 7 7" />
-            </svg>
-          </button>
+          {/* Scroll button moved below to sit next to copyright */}
         </div>
 
         {/* Copyright */}
-        <div className="relative z-10 mt-8 pt-4 border-t border-white/20 text-white/50 text-xs text-center">
-          © {new Date().getFullYear()} Plaiss Ltd. All rights reserved.
+        <div className="relative z-10 mt-8 pt-4 border-t border-white/20 text-white/50 text-xs">
+          <div className="max-w-6xl mx-auto px-4">
+            <div className="flex justify-center">
+              <div className="text-center w-full md:w-auto">
+                © {new Date().getFullYear()} Plaiss Ltd. All rights reserved.
+              </div>
+            </div>
+
+            {/* Mobile: centered small button */}
+            <button
+              onClick={scrollToTop}
+              className="w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white/10 transition-colors md:hidden mt-3 mx-auto"
+              aria-label="Scroll to top"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+            </button>
+
+            {/* Desktop/tablet: pinned to right */}
+            <button
+              onClick={scrollToTop}
+              className="hidden md:flex w-12 h-12 rounded-full items-center justify-center text-white hover:bg-white/10 transition-colors absolute right-4 md:right-8 top-[60%] -translate-y-1/2"
+              aria-label="Scroll to top"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </footer>

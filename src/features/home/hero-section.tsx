@@ -47,7 +47,7 @@ export function HeroSection() {
           style={{ top: '75%', transform: 'translateY(-50%)' }}
         >
           <p className="text-white text-sm sm:text-base md:text-2xl font-regular tracking-wider pointer-events-none">
-            UNIQUE DESIGNS FOR DISTINCTIVE SPACES
+            Because your space deserves more than imagination
           </p>
           <HeroSearchBar />
         </div>
