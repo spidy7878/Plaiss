@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 const CATEGORIES = [
   { label: 'Furniture', image: '/images/4.png' },
   { label: 'Outdoor', image: '/images/8.png' },
@@ -24,20 +26,30 @@ export function GetItAllSection() {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 px-4 sm:gap-8 sm:px-8 md:gap-12 md:px-12 max-w-7xl mx-auto">
-        {CATEGORIES.map((category) => (
-          <div key={category.label} className="flex flex-col items-center">
-            <h3 className="text-xl font-light text-black mb-8">
-              {category.label}
-            </h3>
-            <div className="w-full aspect-square bg-white/50 rounded-lg overflow-hidden">
-              <img
-                src={category.image}
-                alt={category.label}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-        ))}
+        {CATEGORIES.map((category) => {
+          const slug = category.label
+            .toLowerCase()
+            .replace(/\s+/g, '-')
+            .replace(/[^a-z0-9-]/g, '')
+          return (
+            <Link
+              key={category.label}
+              href={`/${slug}`}
+              className="flex flex-col items-center"
+            >
+              <h3 className="text-xl font-light text-black mb-8">
+                {category.label}
+              </h3>
+              <div className="w-full aspect-square bg-white/50 rounded-lg overflow-hidden">
+                <img
+                  src={category.image}
+                  alt={category.label}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </Link>
+          )
+        })}
       </div>
     </section>
   )

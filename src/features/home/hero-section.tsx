@@ -1,32 +1,38 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { HeroSearchBar } from '@/components/HeroSearchBar'
 
 export function HeroSection() {
-  const videoRef = useRef<HTMLVideoElement>(null)
+  const [slideIndex, setSlideIndex] = useState(0)
+  const slides = [
+    '/images/home-plants.png',
+    '/images/home-furniture.png',
+    '/images/home3.png',
+  ]
 
   useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    video.load()
-    video.play().catch(() => {
-      // Autoplay blocked by browser — muted should allow it, but fail silently
-    })
+    const id = setInterval(() => {
+      setSlideIndex((s) => (s + 1) % slides.length)
+    }, 4500)
+    return () => clearInterval(id)
   }, [])
 
   return (
     <section className="relative flex flex-col items-center justify-center min-h-[60vh] sm:min-h-[75vh] md:min-h-[82vh] mt-20 lg:mt-27 mx-auto w-[92vw] rounded-2xl">
-      {/* Video background (keeps same sizing/cover behavior as previous background image) */}
-      <video
-        ref={videoRef}
-        className="absolute inset-0 w-full h-full object-cover rounded-2xl"
-        src="/videos/home_video1.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-      />
+      {/* Slideshow background: crossfading images */}
+      <div className="absolute inset-0 rounded-2xl overflow-hidden">
+        {slides.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt={`slide-${i}`}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
+              i === slideIndex ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        ))}
+      </div>
       <div className="absolute inset-0 bg-black/10 rounded-2xl" />
       <div
         className="relative z-10 flex items-center justify-center text-center w-full h-full"
