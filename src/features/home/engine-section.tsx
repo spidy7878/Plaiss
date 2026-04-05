@@ -1,7 +1,105 @@
 'use client'
 
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+
+// Small SVG icon components used by the feature cards
+function CameraIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      aria-hidden
+      {...props}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M3 7h3l2-2h6l2 2h3v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"
+      />
+      <circle cx="12" cy="13" r="3" />
+    </svg>
+  )
+}
+
+function CartIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      aria-hidden
+      {...props}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M3 3h2l.4 2M7 13h10l4-8H5.4"
+      />
+      <circle cx="10" cy="20" r="1" />
+      <circle cx="18" cy="20" r="1" />
+    </svg>
+  )
+}
+
+function EyeIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      aria-hidden
+      {...props}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"
+      />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  )
+}
+
+function CardIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      aria-hidden
+      {...props}
+    >
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function Card({
+  title,
+  desc,
+  icon: Icon,
+}: {
+  title: string
+  desc: string
+  icon: (props: React.SVGProps<SVGSVGElement>) => React.ReactElement
+}) {
+  return (
+    <div className="p-6 rounded-xl bg-white/5 border border-white/5 backdrop-blur-sm">
+      <div className="w-10 h-10 mb-4 text-white">
+        <Icon className="w-6 h-6" />
+      </div>
+      <h3 className="text-white font-semibold mb-2">{title}</h3>
+      <p className="text-white/80 text-sm">{desc}</p>
+    </div>
+  )
+}
 
 export function EngineSection() {
   const [emailModalOpen, setEmailModalOpen] = useState(false)
@@ -53,31 +151,65 @@ export function EngineSection() {
       <AnimatePresence>
         {!submitted && (
           <motion.div
-            className="relative z-10 flex flex-col items-center text-center px-6 py-24"
+            className="relative z-10 w-full px-6 py-24"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light text-white tracking-tight leading-none mb-10">
-              The Plaiss Engine
-            </h2>
-            <p className="text-base md:text-lg text-white/70 max-w-2xl leading-relaxed mb-2">
-              The most Advance Engine to make your home designing process
-              efficient is now on its way –
-            </p>
-            <p className="text-base md:text-lg font-bold text-white mb-10">
-              Spring 2027
-            </p>
+            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+              {/* Left column: hero, image, text, button */}
+              <div className="flex flex-col items-center">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-white tracking-tight leading-tight mb-6 text-center lg:text-left w-full lg:w-auto">
+                  See Plaiss in action
+                </h2>
 
-            {/* Glowing Button */}
-            <div className="relative group">
-              <div className="absolute -inset-4 bg-green-500/40 rounded-full blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
-              <button
-                className="relative bg-white text-gray-900 px-10 py-3.5 rounded-full text-base font-medium hover:bg-white/90 transition-colors duration-200 cursor-pointer"
-                onClick={() => setEmailModalOpen(true)}
-              >
-                View Demo
-              </button>
+                <img
+                  src="/images/engine.avif"
+                  alt="Plaiss demo"
+                  className="w-full rounded-lg mb-6 shadow-xl border border-white/5 max-w-lg"
+                />
+
+                <p className="text-sm text-white/80 max-w-xl leading-relaxed mb-6 text-center">
+                  Your space is a reflection of who you are. That’s why every
+                  decision deserves clarity, confidence, and precision — not
+                  guesswork. Experience your choices in your own room before
+                  making them yours.
+                </p>
+
+                <div className="relative inline-block">
+                  <div className="absolute -inset-2 bg-green-500/40 rounded-full blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
+                  <button
+                    onClick={() => setEmailModalOpen(true)}
+                    className="relative px-6 py-3 rounded-full bg-white text-gray-900 font-medium shadow hover:bg-white/95 transition"
+                  >
+                    Join Waitlist
+                  </button>
+                </div>
+              </div>
+
+              {/* Right column: four feature cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <Card
+                  title="Capture Your Room"
+                  desc="Take a photo of your space and let us understand your style and requirements instantly."
+                  icon={CameraIcon}
+                />
+                <Card
+                  title="Visualize Your Cart"
+                  desc="See how your selected products will look in your actual room before you buy."
+                  icon={CartIcon}
+                />
+                <Card
+                  title="Preview Your New Room"
+                  desc="Experience a realistic view of your transformed space with your chosen products."
+                  icon={EyeIcon}
+                />
+                <Card
+                  title="Fast & Easy Checkout"
+                  desc="Complete your purchase quickly and seamlessly with a smooth checkout experience."
+                  icon={CardIcon}
+                />
+              </div>
             </div>
           </motion.div>
         )}
