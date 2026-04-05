@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Plus, Pencil, Trash2, X, ArrowLeft, Loader2 } from 'lucide-react'
 import type { Product } from '@/lib/product-types'
 import { toTitleCase } from '@/lib/product-types'
+import { getSubcategories } from '@/lib/subcategories'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type ProductFormData = Omit<Product, 'id'>
@@ -17,6 +18,8 @@ const EMPTY_FORM: ProductFormData = {
   image: '',
   isNew: false,
   category: '',
+  subcategory: '',
+  brand: '',
   description: '',
   info: '',
   sellerUrl: '',
@@ -72,6 +75,8 @@ export default function AdminPage() {
       info: product.info ?? '',
       isNew: product.isNew,
       category: product.category,
+      subcategory: product.subcategory ?? '',
+      brand: product.brand ?? '',
       description: product.description ?? '',
     })
     setError('')
@@ -189,6 +194,7 @@ export default function AdminPage() {
   const existingCategories = Array.from(
     new Set(products.map((p) => p.category))
   )
+  const subOptions = getSubcategories(formData.category)
   const [creatingCategory, setCreatingCategory] = useState(false)
 
   const showForm = isCreating || editingProduct !== null
@@ -274,6 +280,22 @@ export default function AdminPage() {
                   />
                 </div>
 
+                {/* Brand */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                    Brand
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.brand || ''}
+                    onChange={(e) =>
+                      setFormData((p) => ({ ...p, brand: e.target.value }))
+                    }
+                    placeholder="e.g. Spidy"
+                    className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors"
+                  />
+                </div>
+
                 {/* Category + Price row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -287,10 +309,18 @@ export default function AdminPage() {
                           const v = e.target.value
                           if (v === '__new__') {
                             setCreatingCategory(true)
-                            setFormData((p) => ({ ...p, category: '' }))
+                            setFormData((p) => ({
+                              ...p,
+                              category: '',
+                              subcategory: '',
+                            }))
                           } else {
                             setCreatingCategory(false)
-                            setFormData((p) => ({ ...p, category: v }))
+                            setFormData((p) => ({
+                              ...p,
+                              category: v,
+                              subcategory: '',
+                            }))
                           }
                         }}
                         className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors bg-white"
@@ -343,6 +373,48 @@ export default function AdminPage() {
                       className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors"
                     />
                   </div>
+                </div>
+
+                {/* Subcategory (dependent on selected category) */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                    Subcategory
+                  </label>
+                  {subOptions.length > 0 ? (
+                    <select
+                      value={formData.subcategory}
+                      onChange={(e) =>
+                        setFormData((p) => ({
+                          ...p,
+                          subcategory: e.target.value,
+                        }))
+                      }
+                      className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors bg-white"
+                    >
+                      <option value="">Select subcategory…</option>
+                      {subOptions.map((s) => (
+                        <option key={s} value={s}>
+                          {toTitleCase(s)}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      type="text"
+                      value={formData.subcategory}
+                      onChange={(e) =>
+                        setFormData((p) => ({
+                          ...p,
+                          subcategory: e.target.value,
+                        }))
+                      }
+                      placeholder="Optional subcategory"
+                      className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors"
+                    />
+                  )}
+                  <p className="text-xs text-gray-400 mt-1">
+                    Optional — used to group products within a category.
+                  </p>
                 </div>
 
                 {/* Images (multiple) */}

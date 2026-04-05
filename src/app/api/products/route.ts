@@ -80,6 +80,8 @@ export async function POST(request: Request) {
       image: body.image || (body.images && body.images[0]) || '',
       isNew: body.isNew ?? false,
       category: body.category,
+      subcategory: body.subcategory ?? '',
+      brand: body.brand || '',
       description:
         body.description ||
         "I'm a product description. I'm a great place to add more details about your product such as sizing, material, care instructions and cleaning instructions.",

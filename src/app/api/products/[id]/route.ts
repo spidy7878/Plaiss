@@ -71,6 +71,8 @@ export async function PUT(
         body.image ?? (body.images && body.images[0]) ?? products[index].image,
       isNew: body.isNew !== undefined ? body.isNew : products[index].isNew,
       category: body.category ?? products[index].category,
+      subcategory: body.subcategory ?? products[index].subcategory,
+      brand: body.brand ?? products[index].brand,
       description: body.description ?? products[index].description,
       info: body.info ?? products[index].info,
       sellerUrl: body.sellerUrl ?? products[index].sellerUrl,

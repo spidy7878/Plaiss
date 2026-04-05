@@ -11,6 +11,8 @@ export type Product = {
   image?: string
   isNew: boolean
   category: string
+  subcategory?: string
+  brand?: string
   description?: string
   // Additional product info entered via the admin UI
   info?: string

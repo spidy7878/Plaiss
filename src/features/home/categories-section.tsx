@@ -4,7 +4,10 @@ export function CategoriesSection() {
   return (
     <section className="grid grid-cols-1 md:grid-cols-2 mt-12 border-t border-b border-black">
       {/* All Furnitures Card */}
-      <div className="relative min-h-105 flex flex-col justify-between pt-8 pl-8 pb-12 pr-12 bg-[#f8f6f3]">
+      <Link
+        href="/furniture"
+        className="relative min-h-105 flex flex-col justify-between pt-8 pl-8 pb-12 pr-12 bg-[#f8f6f3]"
+      >
         <h2 className="text-2xl font-light text-black z-10">All Furnitures</h2>
         <div className="absolute inset-0">
           <img
@@ -26,7 +29,7 @@ export function CategoriesSection() {
             <path d="M7 7L17 17M17 17H7M17 7V17" />
           </svg>
         </div>
-      </div>
+      </Link>
 
       {/* All Planters Card */}
       <Link

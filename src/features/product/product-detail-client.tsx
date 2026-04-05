@@ -289,9 +289,9 @@ export function ProductDetailClient({
               {product.name}
             </h1>
 
-            {/* Price */}
-            <p className="text-2xl md:text-3xl font-semibold text-emerald-600 mb-5">
-              £{product.price.toLocaleString('en-GB')}.00
+            {/* Brand (replaced price) */}
+            <p className="text-xl md:text-2xl font-semibold text-black mb-5">
+              {product.brand || ''}
             </p>
 
             {/* Description */}
@@ -343,8 +343,12 @@ export function ProductDetailClient({
               </div>
             </div>
 
-            {/* CTA Button and Like - Centered Row */}
-            <div className="flex justify-center items-center gap-4 mb-8">
+            {/* CTA: Price, Seller button, Wishlist */}
+            <div className="flex justify-center items-center gap-6 mb-8">
+              <div className="text-2xl md:text-3xl font-semibold text-emerald-600">
+                £{product.price.toLocaleString('en-GB')}.00
+              </div>
+
               {product.sellerUrl ? (
                 <a
                   href={product.sellerUrl}
@@ -359,6 +363,7 @@ export function ProductDetailClient({
                   Go To Seller&apos;s Site
                 </button>
               )}
+
               <button
                 onClick={() => setWishlisted((v) => !v)}
                 aria-label="Add to wishlist"

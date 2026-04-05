@@ -1,12 +1,14 @@
+import Link from 'next/link'
+
 const CATEGORIES = [
-  { label: 'Wardrobe', image: '/images/7.png' },
-  { label: 'Tools', image: '/images/8.png' },
-  { label: 'Beds', image: '/images/6.png' },
+  { label: 'Furniture', image: '/images/4.png' },
+  { label: 'Outdoor', image: '/images/8.png' },
   { label: 'Plants', image: '/images/10.avif' },
-  { label: 'Chairs', image: '/images/3.png' },
-  { label: 'Dining', image: '/images/11.avif' },
-  { label: 'Couches', image: '/images/4.png' },
-  { label: 'TV Top', image: '/images/9.png' },
+  { label: 'Lighting', image: '/images/lightning.png' },
+  { label: 'Decor', image: '/images/decor.png' },
+  { label: 'Textiles Bedding', image: '/images/6.png' },
+  { label: 'Rugs', image: '/images/10.png' },
+  { label: 'Kitchen', image: '/images/12.png' },
 ]
 
 export function GetItAllSection() {
@@ -17,26 +19,37 @@ export function GetItAllSection() {
           Get it all here
         </h2>
         <p className="text-base text-black/70 max-w-xl mx-auto">
-          This is the space to introduce the business&apos;s team and what makes
-          it special.
+          Shopping for your space should feel as real as living in it. With
+          advanced visualization, you can now see exactly how your selections
+          fit, look, and feel — before you commit
         </p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 px-4 sm:gap-8 sm:px-8 md:gap-12 md:px-12 max-w-7xl mx-auto">
-        {CATEGORIES.map((category) => (
-          <div key={category.label} className="flex flex-col items-center">
-            <h3 className="text-xl font-light text-black mb-8">
-              {category.label}
-            </h3>
-            <div className="w-full aspect-square bg-white/50 rounded-lg overflow-hidden">
-              <img
-                src={category.image}
-                alt={category.label}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-        ))}
+        {CATEGORIES.map((category) => {
+          const slug = category.label
+            .toLowerCase()
+            .replace(/\s+/g, '-')
+            .replace(/[^a-z0-9-]/g, '')
+          return (
+            <Link
+              key={category.label}
+              href={`/${slug}`}
+              className="flex flex-col items-center"
+            >
+              <h3 className="text-xl font-light text-black mb-8">
+                {category.label}
+              </h3>
+              <div className="w-full aspect-square bg-white/50 rounded-lg overflow-hidden">
+                <img
+                  src={category.image}
+                  alt={category.label}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </Link>
+          )
+        })}
       </div>
     </section>
   )
