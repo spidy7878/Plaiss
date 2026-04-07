@@ -8,7 +8,7 @@ const GRID_IMAGES = [
     alt: 'Shelf with decor',
   },
   {
-    src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+    src: 'https://images.unsplash.com/photo-1601985705806-5b9a71f6004f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8cGxhbnRzfGVufDB8fDB8fHww',
     alt: 'Green fabric texture',
   },
   {
@@ -20,7 +20,7 @@ const GRID_IMAGES = [
     alt: 'Dark round table',
   },
   {
-    src: 'https://images.unsplash.com/photo-1604999333679-b86d54738315?w=600&q=80',
+    src: 'https://plus.unsplash.com/premium_photo-1677531064988-4dd598d64dad?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     alt: 'Glass table',
   },
   {

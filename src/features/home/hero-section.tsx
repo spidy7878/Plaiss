@@ -5,11 +5,7 @@ import { HeroSearchBar } from '@/components/HeroSearchBar'
 
 export function HeroSection() {
   const [slideIndex, setSlideIndex] = useState(0)
-  const slides = [
-    '/images/home-plants.png',
-    '/images/home-furniture.png',
-    '/images/home3.png',
-  ]
+  const slides = ['/images/home-plants.png', '/images/home3.png']
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -30,6 +26,7 @@ export function HeroSection() {
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
               i === slideIndex ? 'opacity-100' : 'opacity-0'
             }`}
+            style={{ objectPosition: 'center 40%' }}
           />
         ))}
       </div>
