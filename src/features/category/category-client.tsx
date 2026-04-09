@@ -2,6 +2,7 @@
 
 import { useRef, useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
+import { CategoryHero } from '@/components/CategoryHero'
 import { ChevronDown, Minus, Plus, X, SlidersHorizontal } from 'lucide-react'
 import type { Product, Category } from '@/lib/product-types'
 import { toSlug } from '@/lib/product-types'
@@ -214,6 +215,22 @@ export function CategoryClient({
 
   const displayName = toTitleCase(category)
 
+  const CATEGORY_HERO_IMAGES: Record<string, string> = {
+    'all-products': '/home.avif',
+    furniture: '/purple chair - bg.avif',
+    outdoor: '/home.avif',
+    plants: '/106.avif',
+    planters: '/planter.avif',
+    lighting: '/home.avif',
+    decor: '/home.avif',
+    'textiles-bedding': '/home.avif',
+    rugs: '/home.avif',
+    kitchen: '/Engine.avif',
+    'shop-by-room': '/home.avif',
+  }
+
+  const heroSrc = CATEGORY_HERO_IMAGES[category] ?? '/home.avif'
+
   const toggleColor = (hex: string) =>
     setSelectedColors((prev) =>
       prev.includes(hex) ? prev.filter((c) => c !== hex) : [...prev, hex]
@@ -231,6 +248,9 @@ export function CategoryClient({
 
   return (
     <div className="pt-20 sm:pt-24 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-12 min-h-screen bg-white">
+      {/* Category hero banner */}
+      <CategoryHero src={heroSrc} />
+
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-xs sm:text-sm text-black/50 mb-3 sm:mb-4">
         <Link href="/" className="hover:text-black transition-colors">
