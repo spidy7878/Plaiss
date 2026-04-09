@@ -223,13 +223,13 @@ export function CategoryClient({
     'all-products': '/home.avif',
     furniture: 'images/furniture-banner.jpeg',
     outdoor: 'images/outdoor-banner.jpeg',
-    plants: 'images/plant-banner.webp',
-    lighting: '/home.avif',
-    decor: '/home.avif',
+    plants: 'images/plant-banner.jpeg',
+    lighting: 'images/light-banner2.jpeg',
+    decor: 'images/decor-banner.jpeg',
     'textiles--bedding': 'images/bedding-banner.jpeg',
-    rugs: '/home.avif',
-    kitchen: '/Engine.avif',
-    'shop-by-room': '/home.avif',
+    rugs: 'images/rugs-banner.jpeg',
+    kitchen: 'images/kitchen-banner.jpeg',
+    'shop-by-room': 'images/room-banner.jpeg',
   }
 
   const heroSrc = CATEGORY_HERO_IMAGES[category] ?? '/home.avif'

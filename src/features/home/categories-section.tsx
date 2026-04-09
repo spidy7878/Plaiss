@@ -7,7 +7,7 @@ export function CategoriesSection() {
       {/* All Furnitures Card */}
       <Link href="/furniture" className="relative min-h-105 bg-[#f8f6f3]">
         <h2 className="absolute top-8 left-8 text-2xl font-light text-black z-20">
-          All Furnitures
+          Furnitures
         </h2>
         <p
           className="absolute left-8 z-20 w-1/2 text-sm md:text-base text-black/90"
@@ -50,7 +50,7 @@ export function CategoriesSection() {
         className="relative min-h-105 bg-[#f8f6f3] md:border-r border-black"
       >
         <h2 className="absolute top-8 left-8 text-2xl font-light text-black z-20">
-          All Plants
+          Plants
         </h2>
         <p
           className="absolute left-8 z-20 w-1/2 text-sm md:text-base text-black/90"
