@@ -221,13 +221,12 @@ export function CategoryClient({
 
   const CATEGORY_HERO_IMAGES: Record<string, string> = {
     'all-products': '/home.avif',
-    furniture: '/purple chair - bg.avif',
-    outdoor: '/home.avif',
-    plants: '/106.avif',
-    planters: '/planter.avif',
+    furniture: 'images/furniture-banner.jpeg',
+    outdoor: 'images/outdoor-banner.jpeg',
+    plants: 'images/plant-banner.webp',
     lighting: '/home.avif',
     decor: '/home.avif',
-    'textiles-bedding': '/home.avif',
+    'textiles--bedding': 'images/bedding-banner.jpeg',
     rugs: '/home.avif',
     kitchen: '/Engine.avif',
     'shop-by-room': '/home.avif',
