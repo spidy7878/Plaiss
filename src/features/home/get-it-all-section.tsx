@@ -16,13 +16,21 @@ export function GetItAllSection() {
     <section className="py-20 bg-white mb-12">
       <div className="text-center mb-8 md:mb-16">
         <h2 className="text-3xl sm:text-4xl md:text-6xl font-light text-black tracking-tight mb-6">
-          Get it all here
+          Smarter Way to Style Your Home
         </h2>
-        <p className="text-base text-black/70 max-w-xl mx-auto">
-          Shopping for your space should feel as real as living in it. With
-          advanced visualization, you can now see exactly how your selections
-          fit, look, and feel — before you commit
-        </p>
+        <div className="text-base text-black/70 mx-auto">
+          <span className="block mx-auto max-w-2xl text-center">
+            Discover furniture and décor tailored to your taste and budget,
+          </span>
+          <span className="block mx-auto w-3/4 text-center mt-1">
+            sourced from trusted brands and emerging designers.
+          </span>
+          <span className="block mx-auto w-1/2 text-center mt-2">
+            Our intelligent system lets you add, replace, or remove products
+            effortlessly—giving you full control to shape your space in real
+            time.
+          </span>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 px-4 sm:gap-8 sm:px-8 md:gap-12 md:px-12 max-w-7xl mx-auto">

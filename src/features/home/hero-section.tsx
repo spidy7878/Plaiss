@@ -1,34 +1,20 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { HeroSearchBar } from '@/components/HeroSearchBar'
 
 export function HeroSection() {
-  const [slideIndex, setSlideIndex] = useState(0)
-  const slides = ['/images/home-plants.png', '/images/home3.png']
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setSlideIndex((s) => (s + 1) % slides.length)
-    }, 4500)
-    return () => clearInterval(id)
-  }, [])
+  const heroSrc = '/images/home3.png'
 
   return (
     <section className="relative flex flex-col items-center justify-center min-h-[60vh] sm:min-h-[75vh] md:min-h-[82vh] mt-20 lg:mt-27 mx-auto w-[92vw] rounded-2xl">
       {/* Slideshow background: crossfading images */}
       <div className="absolute inset-0 rounded-2xl overflow-hidden">
-        {slides.map((src, i) => (
-          <img
-            key={src}
-            src={src}
-            alt={`slide-${i}`}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
-              i === slideIndex ? 'opacity-100' : 'opacity-0'
-            }`}
-            style={{ objectPosition: 'center 40%' }}
-          />
-        ))}
+        <img
+          src={heroSrc}
+          alt="hero"
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ objectPosition: 'center 35%' }}
+        />
       </div>
       <div className="absolute inset-0 bg-black/10 rounded-2xl" />
       <div
@@ -43,6 +29,7 @@ export function HeroSection() {
             maxHeight: '36rem',
             minHeight: '14rem',
             objectFit: 'contain',
+            transform: 'translateY(-6%)',
           }}
         />
         <div
@@ -50,7 +37,11 @@ export function HeroSection() {
           style={{ top: '75%', transform: 'translateY(-50%)' }}
         >
           <p className="text-white text-sm sm:text-base md:text-2xl font-regular tracking-wider pointer-events-none">
-            Because your space deserves more than imagination
+            Upload a photo, review it, and replace items with real products.
+            <br />
+            <strong className="font-bold">
+              There&apos;s no place like Plaiss.
+            </strong>
           </p>
           <HeroSearchBar />
         </div>

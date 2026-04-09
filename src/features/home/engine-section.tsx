@@ -184,10 +184,9 @@ export function EngineSection() {
                 />
 
                 <p className="text-sm text-white/80 max-w-xl leading-relaxed mb-6 text-center">
-                  Your space is a reflection of who you are. That’s why every
-                  decision deserves clarity, confidence, and precision — not
-                  guesswork. Experience your choices in your own room before
-                  making them yours.
+                  Design with certainty. Not assumptions. Analyze, visualize,
+                  and optimize your space in real time — before a single
+                  decision is made.
                 </p>
 
                 <div className="relative inline-block">
@@ -204,24 +203,24 @@ export function EngineSection() {
               {/* Right column: four feature cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-16 lg:mt-24">
                 <Card
-                  title="Capture Your Room"
-                  desc="Take a photo of your space and let us understand your style and requirements instantly."
+                  title="Upload Your Room"
+                  desc="Upload a photo of your room to get started instantly."
                   icon={CameraIcon}
                 />
                 <Card
-                  title="Visualize Your Cart"
-                  desc="See how your selected products will look in your actual room before you buy."
+                  title="Detect & Match Real Products"
+                  desc="We identify items in your photo and match them with real products."
+                  icon={CardIcon}
+                />
+                <Card
+                  title="See Real Products in Your Room"
+                  desc="Visualize real products placed directly in your photo."
                   icon={CartIcon}
                 />
                 <Card
-                  title="Preview Your New Room"
-                  desc="Experience a realistic view of your transformed space with your chosen products."
+                  title="Preview with Real Products"
+                  desc="See your room transformed with real, purchasable items."
                   icon={EyeIcon}
-                />
-                <Card
-                  title="Fast & Easy Checkout"
-                  desc="Complete your purchase quickly and seamlessly with a smooth checkout experience."
-                  icon={CardIcon}
                 />
               </div>
             </div>
