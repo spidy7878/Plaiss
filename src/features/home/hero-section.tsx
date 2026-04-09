@@ -1,20 +1,33 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { HeroSearchBar } from '@/components/HeroSearchBar'
 
 export function HeroSection() {
-  const heroSrc = '/images/home3.png'
+  const slides = ['/images/home10.jpeg', '/images/home3.png']
+  const [index, setIndex] = useState(0)
+
+  useEffect(() => {
+    const t = setInterval(() => setIndex((i) => (i + 1) % slides.length), 5000)
+    return () => clearInterval(t)
+  }, [slides.length])
 
   return (
     <section className="relative flex flex-col items-center justify-center min-h-[60vh] sm:min-h-[75vh] md:min-h-[82vh] mt-20 lg:mt-27 mx-auto w-[92vw] rounded-2xl">
       {/* Slideshow background: crossfading images */}
       <div className="absolute inset-0 rounded-2xl overflow-hidden">
-        <img
-          src={heroSrc}
-          alt="hero"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: 'center 35%' }}
-        />
+        {slides.map((s, i) => (
+          <img
+            key={s}
+            src={s}
+            alt={`hero-${i}`}
+            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
+            style={{
+              opacity: i === index ? 1 : 0,
+              objectPosition: 'center 35%',
+            }}
+          />
+        ))}
       </div>
       <div className="absolute inset-0 bg-black/10 rounded-2xl" />
       <div

@@ -82,9 +82,9 @@ function RelatedProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={href}
-      className="flex flex-col bg-white border border-black group cursor-pointer w-full"
+      className="flex flex-col bg-white border border-black group cursor-pointer w-full h-72 overflow-hidden"
     >
-      <div className="relative w-full aspect-square bg-[#f0eeeb] overflow-hidden">
+      <div className="relative w-full h-44 bg-[#f0eeeb] overflow-hidden">
         {product.isNew && (
           <span className="absolute top-2 left-2 z-10 bg-[#d4f000] text-black text-xs font-semibold px-2.5 py-0.5 rounded-full border border-black/10">
             BEST SELLER
@@ -96,12 +96,16 @@ function RelatedProductCard({ product }: { product: Product }) {
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
-      <div className="px-4 py-4 flex flex-col gap-1">
-        <p className="text-sm font-semibold tracking-widest uppercase text-black">
+      <div className="px-4 py-3 flex flex-col gap-1 h-[calc(100%-11rem)]">
+        <p className="text-sm font-semibold tracking-widest uppercase text-black truncate">
           {product.name}
         </p>
-        <p className="text-sm text-black/60">
-          £{product.price.toLocaleString('en-GB')}.00
+        <p className="text-sm text-black/60 truncate">
+          £
+          {product.price.toLocaleString('en-GB', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}
         </p>
       </div>
     </Link>
@@ -294,30 +298,29 @@ export function ProductDetailClient({
               {product.brand || ''}
             </p>
 
-            {/* Description */}
-            <p className="text-sm text-black/65 leading-relaxed mb-6">
-              {product.description}
-            </p>
+            {/* description moved to accordion below */}
 
-            {/* Color */}
-            <div className="mb-5">
-              <p className="text-sm font-medium text-black mb-2.5">Color</p>
-              <div className="flex items-center gap-2">
-                {product.colors.map((c) => (
-                  <button
-                    key={c.hex}
-                    title={c.name}
-                    onClick={() => setSelectedColor(c.hex)}
-                    className={`w-8 h-8 rounded-sm border-2 transition-all ${
-                      selectedColor === c.hex
-                        ? 'border-black scale-110'
-                        : 'border-black/25 hover:border-black/60'
-                    }`}
-                    style={{ backgroundColor: c.hex }}
-                  />
-                ))}
+            {/* Color - only show when colors are available */}
+            {product.colors && product.colors.length > 0 && (
+              <div className="mb-5">
+                <p className="text-sm font-medium text-black mb-2.5">Color</p>
+                <div className="flex items-center gap-2">
+                  {product.colors.map((c) => (
+                    <button
+                      key={c.hex}
+                      title={c.name}
+                      onClick={() => setSelectedColor(c.hex)}
+                      className={`w-8 h-8 rounded-sm border-2 transition-all ${
+                        selectedColor === c.hex
+                          ? 'border-black scale-110'
+                          : 'border-black/25 hover:border-black/60'
+                      }`}
+                      style={{ backgroundColor: c.hex }}
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Quantity */}
             <div className="mb-7">
@@ -346,7 +349,11 @@ export function ProductDetailClient({
             {/* CTA: Price, Seller button, Wishlist */}
             <div className="flex justify-center items-center gap-6 mb-8">
               <div className="text-2xl md:text-3xl font-semibold text-emerald-600">
-                £{product.price.toLocaleString('en-GB')}.00
+                £
+                {product.price.toLocaleString('en-GB', {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })}
               </div>
 
               {product.sellerUrl ? (
@@ -379,6 +386,14 @@ export function ProductDetailClient({
 
             {/* Accordions */}
             <div>
+              <AccordionItem title="Description">
+                <p className="whitespace-pre-wrap">
+                  {product.description && product.description.trim().length > 0
+                    ? product.description
+                    : 'No description provided for this product.'}
+                </p>
+              </AccordionItem>
+
               <AccordionItem title="Product Info" defaultOpen>
                 <p className="whitespace-pre-wrap">
                   {product.info && product.info.trim().length > 0
@@ -387,6 +402,7 @@ export function ProductDetailClient({
                       "I'm a product detail. I'm a great place to add more information about your product such as sizing, material, care and cleaning instructions. This is also a great space to write what makes this product special and how your customers can benefit from this item."}
                 </p>
               </AccordionItem>
+
               <AccordionItem title="Return &amp; Refund Policy">
                 <p>
                   We accept returns within 30 days of delivery. Items must be

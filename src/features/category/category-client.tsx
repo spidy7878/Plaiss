@@ -110,7 +110,11 @@ function ProductCard({ product }: { product: Product }) {
           {product.name}
         </p>
         <p className="text-sm text-black/70">
-          £{product.price.toLocaleString('en-GB')}.00
+          £
+          {product.price.toLocaleString('en-GB', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}
         </p>
         {/* Color swatches */}
         <div className="flex items-center gap-1.5 mt-1">
