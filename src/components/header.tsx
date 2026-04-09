@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -16,7 +16,7 @@ type SubCategory = {
 }
 type NavItem = { label: string; href: string; sub: SubCategory[] }
 
-const NAV_ITEMS: NavItem[] = [
+export const NAV_ITEMS: NavItem[] = [
   {
     label: 'Furniture',
     href: '/furniture/nordic-shelf',
@@ -638,91 +638,6 @@ const NAV_ITEMS: NavItem[] = [
       */
     ],
   },
-  {
-    label: 'Shop by Room',
-    href: '/shop-by-room/living-room-bundle',
-    sub: [
-      /*
-      {
-        heading: 'Living Room',
-        href: '/shop-by-room/living-room-bundle',
-        items: [
-          {
-            label: 'Living Room Furniture',
-            href: '/sofas/solsti',
-          },
-          {
-            label: 'Living Room Decor',
-            href: '/decor/aura-mirror',
-          },
-          {
-            label: 'Living Room Lighting',
-            href: '/lighting/lumina-pendant',
-          },
-          { label: 'Living Room Rugs', href: '/rugs/terra-rug' },
-        ],
-      },
-      {
-        heading: 'Bedroom',
-        href: '/baby-kids/dreamy-kids-bed',
-        items: [
-          {
-            label: 'Bedroom Furniture',
-            href: '/baby-kids/dreamy-kids-bed',
-          },
-          {
-            label: 'Bedroom Bedding',
-            href: '/textiles-bedding/cloud-duvet-set',
-          },
-          { label: 'Bedroom Lighting', href: '/lighting/lumina-pendant' },
-          { label: 'Bedroom Decor', href: '/decor/aura-mirror' },
-        ],
-      },
-      {
-        heading: 'Kitchen & Dining',
-        href: '/kitchen/prep-kitchen-island',
-        items: [
-          {
-            label: 'Kitchen Furniture',
-            href: '/kitchen/prep-kitchen-island',
-          },
-          { label: 'Kitchen Storage', href: '/storage/stack-bookcase' },
-          {
-            label: 'Dining Room Furniture',
-            href: '/tables/slate',
-          },
-          { label: 'Kitchen Decor', href: '/decor/aura-mirror' },
-        ],
-      },
-      {
-        heading: 'Bathroom',
-        href: '/home-improvement/plank-floor-tile',
-        items: [
-          {
-            label: 'Bathroom Furniture',
-            href: '/home-improvement/plank-floor-tile',
-          },
-          { label: 'Bath Textiles', href: '/textiles-bedding/cloud-duvet-set' },
-          { label: 'Bathroom Decor', href: '/decor/aura-mirror' },
-          {
-            label: 'Bathroom Lighting',
-            href: '/lighting/lumina-pendant',
-          },
-        ],
-      },
-      {
-        heading: 'Home Office',
-        href: '/chairs/lofty',
-        items: [
-          { label: 'Office Desks', href: '/furniture/nordic-shelf' },
-          { label: 'Office Chairs', href: '/chairs/lofty' },
-          { label: 'Office Storage', href: '/storage/stack-bookcase' },
-          { label: 'Office Decor', href: '/decor/aura-mirror' },
-        ],
-      },
-      */
-    ],
-  },
 ]
 
 export function Header() {
@@ -778,6 +693,37 @@ export function Header() {
     nav.addEventListener('wheel', handleWheel, { passive: false })
     return () => nav.removeEventListener('wheel', handleWheel)
   }, [])
+
+  // Merge static NAV_ITEMS with dynamic categories from the API.
+  // Keep NAV_ITEMS fixed, prepend "All Products", and append any new categories.
+  const mergedNavItems = useMemo(() => {
+    const normalizeLabelToSlug = (label: string) =>
+      `/${label
+        .toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[^a-z0-9-]/g, '')}`
+
+    const dynamic = categories
+      .filter((c) => c.slug !== 'all-products' && c.slug !== 'shop-by-room')
+      .map((c) => ({
+        label: toTitleCase(c.slug),
+        href: `/${c.slug}`,
+        sub: [],
+      }))
+
+    // Normalize static items to point to the base category route (e.g. /furniture)
+    const normalizedStatic = NAV_ITEMS.map((n) => ({
+      ...n,
+      href: normalizeLabelToSlug(n.label),
+    }))
+
+    const existing = new Set(normalizedStatic.map((n) => n.label))
+    const extras = dynamic.filter((d) => !existing.has(d.label))
+
+    const allProducts = { label: 'All Products', href: '/products', sub: [] }
+
+    return [allProducts, ...normalizedStatic, ...extras]
+  }, [categories])
 
   // Fetch categories for dynamic nav
   useEffect(() => {
@@ -892,14 +838,7 @@ export function Header() {
             onMouseLeave={onMouseUpOrLeave}
           >
             <div className="flex items-center gap-5 xl:gap-7 text-sm font-normal text-black/90 whitespace-nowrap px-6">
-              {(categories.length > 0
-                ? categories.map((c) => ({
-                    label: toTitleCase(c.slug),
-                    href: `/${c.slug}`,
-                    sub: [],
-                  }))
-                : NAV_ITEMS
-              ).map((item) => (
+              {mergedNavItems.map((item) => (
                 <div
                   key={item.label}
                   className="relative flex flex-col items-center shrink-0"
@@ -933,7 +872,7 @@ export function Header() {
         {/* Mega Menu Dropdown Portal */}
         {hovered &&
           (() => {
-            const activeItem = NAV_ITEMS.find((i) => i.label === hovered)
+            const activeItem = mergedNavItems.find((i) => i.label === hovered)
             if (!activeItem || activeItem.sub.length === 0) return null
             return createPortal(
               <div
@@ -1048,7 +987,7 @@ export function Header() {
         </button>
 
         <nav className="flex flex-col gap-1 mt-4">
-          {NAV_ITEMS.map((item) => (
+          {mergedNavItems.map((item) => (
             <div key={item.label} className="flex flex-col">
               <Link
                 href={`/${item.href.split('/')[1]}`}

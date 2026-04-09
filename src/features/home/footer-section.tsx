@@ -38,7 +38,7 @@ export function FooterSection() {
               style={{ minHeight: 'clamp(50px, 12vw, 160px)' }}
             >
               <img
-                src="images/title.svg"
+                src="/images/title.svg"
                 alt="Plaiss Logo"
                 className="block w-full h-auto drop-shadow-2xl select-none pointer-events-none"
                 style={{

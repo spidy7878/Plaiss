@@ -3,9 +3,10 @@
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { Plus, Pencil, Trash2, X, ArrowLeft, Loader2 } from 'lucide-react'
-import type { Product } from '@/lib/product-types'
+import type { Product, Category } from '@/lib/product-types'
 import { toTitleCase } from '@/lib/product-types'
 import { getSubcategories } from '@/lib/subcategories'
+import { NAV_ITEMS } from '@/components/header'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type ProductFormData = Omit<Product, 'id'>
@@ -35,6 +36,9 @@ export default function AdminPage() {
   const [formData, setFormData] = useState<ProductFormData>(EMPTY_FORM)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  // public images from `public/images` to allow selecting local files
+  const [publicImages, setPublicImages] = useState<string[]>([])
+  const [selectedPublicImage, setSelectedPublicImage] = useState('')
 
   // ── Fetch products ──
   const fetchProducts = useCallback(async () => {
@@ -53,6 +57,21 @@ export default function AdminPage() {
   useEffect(() => {
     fetchProducts()
   }, [fetchProducts])
+
+  // fetch available images from public/images
+  useEffect(() => {
+    let mounted = true
+    fetch('/api/images')
+      .then((r) => r.json())
+      .then((data) => {
+        if (!mounted) return
+        setPublicImages(Array.isArray(data) ? data : [])
+      })
+      .catch(() => {})
+    return () => {
+      mounted = false
+    }
+  }, [])
 
   // ── Handlers ──
   function openCreate() {
@@ -91,6 +110,18 @@ export default function AdminPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    // validate at least one image is present (supports relative /images/* paths)
+    if (
+      !formData.images ||
+      formData.images.length === 0 ||
+      !formData.images[0] ||
+      formData.images[0].trim() === ''
+    ) {
+      setError(
+        'Please add at least one image (select from Public images or paste an image URL)'
+      )
+      return
+    }
     setSaving(true)
     setError('')
     setSuccess('')
@@ -190,10 +221,57 @@ export default function AdminPage() {
     }))
   }
 
+  // ── Categories available from navbar + API (used for Add Product select) ──
+  const [navCategories, setNavCategories] = useState<string[]>([])
+
+  useEffect(() => {
+    const normalize = (label: string) =>
+      label
+        .toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[^a-z0-9-]/g, '')
+
+    // Static categories from NAV_ITEMS
+    const staticCats = NAV_ITEMS.map((n) => normalize(n.label))
+
+    // Fetch dynamic categories from API and merge
+    let mounted = true
+    fetch('/api/categories')
+      .then((r) => r.json())
+      .then((data) => {
+        if (!mounted) return
+        const dyn = Array.isArray(data) ? data : []
+        const dynSlugs = dyn
+          .map((d: Category | string) => {
+            if (typeof d === 'string') return d
+            if (d && typeof d.slug === 'string') return d.slug
+            if (d && typeof d.label === 'string') return normalize(d.label)
+            return ''
+          })
+          .filter(Boolean)
+        const merged = Array.from(new Set([...staticCats, ...dynSlugs]))
+        // Exclude unwanted special slugs
+        setNavCategories(
+          merged.filter(
+            (c) => !['products', 'all-products', 'shop-by-room'].includes(c)
+          )
+        )
+      })
+      .catch(() => {
+        setNavCategories(
+          staticCats.filter(
+            (c) => !['products', 'all-products', 'shop-by-room'].includes(c)
+          )
+        )
+      })
+    return () => {
+      mounted = false
+    }
+  }, [])
   // ── Unique categories from existing products ──
   const existingCategories = Array.from(
     new Set(products.map((p) => p.category))
-  )
+  ).filter(Boolean)
   const subOptions = getSubcategories(formData.category)
   const [creatingCategory, setCreatingCategory] = useState(false)
 
@@ -326,7 +404,7 @@ export default function AdminPage() {
                         className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors bg-white"
                       >
                         <option value="">Select category…</option>
-                        {existingCategories.map((c) => (
+                        {navCategories.map((c) => (
                           <option key={c} value={c}>
                             {toTitleCase(c)}
                           </option>
@@ -360,16 +438,21 @@ export default function AdminPage() {
                     </label>
                     <input
                       type="number"
+                      step="0.01"
+                      inputMode="decimal"
                       required
                       min={0}
                       value={formData.price || ''}
                       onChange={(e) =>
                         setFormData((p) => ({
                           ...p,
-                          price: Number(e.target.value),
+                          price:
+                            e.target.value === ''
+                              ? 0
+                              : parseFloat(e.target.value as string),
                         }))
                       }
-                      placeholder="200"
+                      placeholder="200.00"
                       className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors"
                     />
                   </div>
@@ -423,24 +506,58 @@ export default function AdminPage() {
                     <label className="block text-sm font-medium text-gray-700">
                       Images <span className="text-red-500">*</span>
                     </label>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={addImage}
+                        className="text-xs text-black hover:underline flex items-center gap-1"
+                      >
+                        <Plus className="w-3 h-3" />
+                        Add image
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Add from public/images */}
+                  <div className="flex items-center gap-2 mb-3">
+                    <select
+                      value={selectedPublicImage}
+                      onChange={(e) => setSelectedPublicImage(e.target.value)}
+                      className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white"
+                    >
+                      <option value="">Choose from public/images…</option>
+                      {publicImages.map((f) => (
+                        <option key={f} value={f}>
+                          {f}
+                        </option>
+                      ))}
+                    </select>
                     <button
                       type="button"
-                      onClick={addImage}
-                      className="text-xs text-black hover:underline flex items-center gap-1"
+                      onClick={() => {
+                        if (!selectedPublicImage) return
+                        const url = `/images/${selectedPublicImage}`
+                        setFormData((p) => ({
+                          ...p,
+                          images: [...(p.images || []), url],
+                          image: p.image || url,
+                        }))
+                        setSelectedPublicImage('')
+                      }}
+                      className="bg-black text-white px-3 py-2 rounded text-sm"
                     >
-                      <Plus className="w-3 h-3" />
-                      Add image
+                      Add from public/images
                     </button>
                   </div>
+
                   <div className="space-y-2">
                     {(formData.images || []).map((img, i) => (
                       <div key={i} className="flex items-center gap-2">
                         <input
-                          type="url"
-                          required={i === 0}
+                          type="text"
                           value={img}
                           onChange={(e) => updateImage(i, e.target.value)}
-                          placeholder="https://images.unsplash.com/..."
+                          placeholder="/images/filename.jpg or https://..."
                           className="flex-1 border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition-colors"
                         />
                         <button
@@ -680,18 +797,24 @@ export default function AdminPage() {
                         </span>
                       </td>
                       <td className="px-4 py-3 text-gray-700">
-                        ₹{product.price.toLocaleString('en-IN')}.00
+                        ₹
+                        {product.price.toLocaleString('en-IN', {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex gap-1">
-                          {product.colors.map((c) => (
-                            <span
-                              key={c.hex}
-                              title={c.name}
-                              className="w-5 h-5 rounded-sm border border-gray-200 inline-block"
-                              style={{ backgroundColor: c.hex }}
-                            />
-                          ))}
+                          {product.colors
+                            .filter((c) => c.name && c.name.trim() !== '')
+                            .map((c) => (
+                              <span
+                                key={c.hex}
+                                title={c.name}
+                                className="w-5 h-5 rounded-sm border border-gray-200 inline-block"
+                                style={{ backgroundColor: c.hex }}
+                              />
+                            ))}
                         </div>
                       </td>
                       <td className="px-4 py-3">
