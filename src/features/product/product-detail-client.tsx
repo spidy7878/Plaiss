@@ -347,7 +347,7 @@ export function ProductDetailClient({
             </div>
 
             {/* CTA: Price, Seller button, Wishlist */}
-            <div className="flex justify-center items-center gap-6 mb-8">
+            <div className="flex justify-center md:justify-start items-center gap-6 mb-8">
               <div className="text-2xl md:text-3xl font-semibold text-emerald-600">
                 £
                 {product.price.toLocaleString('en-GB', {

@@ -127,11 +127,18 @@ export default function AdminPage() {
     setSuccess('')
 
     try {
+      // Ensure price is stored with two decimal places
+      const payload = {
+        ...formData,
+        // ensure exact two-decimal representation (avoids floating-point drift)
+        price: Number((formData.price || 0).toFixed(2)),
+      }
+
       if (isCreating) {
         const res = await fetch('/api/products', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
+          body: JSON.stringify(payload),
         })
         if (!res.ok) {
           const err = await res.json()
@@ -142,7 +149,7 @@ export default function AdminPage() {
         const res = await fetch(`/api/products/${editingProduct.id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
+          body: JSON.stringify(payload),
         })
         if (!res.ok) {
           const err = await res.json()

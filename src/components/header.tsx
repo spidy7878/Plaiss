@@ -720,7 +720,11 @@ export function Header() {
     const existing = new Set(normalizedStatic.map((n) => n.label))
     const extras = dynamic.filter((d) => !existing.has(d.label))
 
-    const allProducts = { label: 'All Products', href: '/products', sub: [] }
+    const allProducts = {
+      label: 'All Products',
+      href: '/all-products',
+      sub: [],
+    }
 
     return [allProducts, ...normalizedStatic, ...extras]
   }, [categories])
