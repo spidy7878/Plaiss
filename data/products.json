@@ -270,21 +270,6 @@
     "sellerUrl": "http://wayfair.com/lighting/pdp/dakota-fields-barney-natural-pink-salt-lamp-with-neem-wooden-base6-8lbs-w001817509.html?"
   },
   {
-    "id": 19,
-    "name": "HABITAT NATURAL PAPER ROPE EASY FIT LAMPSHADE",
-    "price": 32,
-    "colors": [],
-    "images": ["/images/habitat-lighting.png"],
-    "image": "/images/habitat-lighting.png",
-    "isNew": true,
-    "category": "lighting",
-    "subcategory": "",
-    "brand": "Argos",
-    "description": "The Habitat Natural Paper Rope Easy Fit Lampshade features a woven, textured design that brings a warm and organic feel to any interior. Crafted from natural paper rope, it creates a soft, diffused light while adding subtle visual interest to your space. The easy-fit construction allows it to be quickly attached to most standard ceiling fittings or lamp bases without the need for wiring. With its neutral tone and lightweight structure, it works well in a range of settings, from modern to rustic interiors, offering a simple yet stylish lighting update.",
-    "info": "Easy-fit lampshade measuring 23×39cm (H×Dia), crafted from natural woven paper rope, featuring an open-weave design for ambient light diffusion, compatible with standard ceiling fittings, supports max 10W bulbs, fully assembled, and includes a 2-year guarantee.",
-    "sellerUrl": "https://www.argos.co.uk/product/7686070?clickSR=slp:term:light%20shade:6:152:1&_gl=1*a9ktc9*_up*MQ..*_ga*Mzk2Njc0NTIuMTc3NTU2MTgzOQ..*_ga_JWCPD5SJK1*czE3NzU1NjE4MzgkbzEkZzAkdDE3NzU1NjE4NjkkajI5JGwwJGgxMTUzMDg3MjY2"
-  },
-  {
     "id": 20,
     "name": "BROWN CORNER WOOD SHELF FLOOR LAMP",
     "price": 199,
@@ -649,21 +634,6 @@
     "sellerUrl": "https://www.johnlewis.com/nordlux-alya-motion-sensor-solar-powered-outdoor-wall-light-black/p111998464"
   },
   {
-    "id": 106,
-    "name": "ANZIO PLANT POT WITH STAND",
-    "price": 49,
-    "colors": [],
-    "images": ["/images/Anzio Plant Pot With Stand_Outdoor.png"],
-    "image": "/images/Anzio Plant Pot With Stand_Outdoor.png",
-    "isNew": false,
-    "category": "outdoor",
-    "subcategory": "",
-    "brand": "Dunelm",
-    "description": " Modern elegance to your home with the Anzio Plant Pot with Stand, featuring a stylish ceramic planter paired with a sturdy wooden base. Designed with a premium glazed finish, this waterproof pot is perfect for showcasing your favourite indoor plants while enhancing any living space. Its Scandi-inspired design and mid-century aesthetic make it ideal for brightening corners, shelves, or floor spaces, combining both functionality and contemporary style in one compact piece.",
-    "info": "Ceramic plant pot with stand measuring 24×24×38.5cm (W×D×H), featuring a waterproof premium glazed finish, Scandi-inspired design, wooden leg stand, wipe-clean care, and includes 1 planter with stand.",
-    "sellerUrl": "https://www.dunelm.com/product/anzio-plant-pot-with-stand-1000224748?defaultSkuId=30867616"
-  },
-  {
     "id": 107,
     "name": "ACACIA WOOD FOLDABLE 4-SEATER GARDEN DINING TABLE & CHAIRS SET, NATURAL",
     "price": 223,
@@ -820,23 +790,6 @@
     "description": "Transform your outdoor space into a fully functional cooking and entertaining area with the Motion Outdoor Kitchen Workstation, designed for both practicality and modern style. Offering a dedicated surface for food preparation, serving, and socialising, it acts as a versatile hub for outdoor dining. Built with durable, weather-resistant materials, it is made to withstand outdoor conditions while maintaining a sleek and contemporary look. Ideal for patios, pergolas, or garden setups, this workstation combines functionality and design to elevate your outdoor hosting experience.",
     "info": "Outdoor kitchen workstation featuring a powder-coated aluminium frame with wood-effect aluminium panels and sintered stone worktop, designed with an extendable swivel countertop, dual-purpose storage cabinet and serving bar, integrated wheels for mobility, and all-weather rust-, UV- and rain-resistant construction in a pebble finish for durable outdoor use.",
     "sellerUrl": "https://www.glasswells.co.uk/motion-outdoor-kitchen-workstation/p24010"
-  },
-  {
-    "id": 66,
-    "name": "REEF ANTHRACITE GREY 3M PARASOL WITH WHEEL BASE AND PROTECTIVE COVER ",
-    "price": 599,
-    "colors": [],
-    "images": [
-      "/images/Reef Anthracite Grey 3m Parasol with Wheel Base and Protective Cover_Outdoor.png"
-    ],
-    "image": "/images/Reef Anthracite Grey 3m Parasol with Wheel Base and Protective Cover_Outdoor.png",
-    "isNew": false,
-    "category": "outdoor",
-    "subcategory": "",
-    "brand": "Barker and Stone House",
-    "description": "Enhance your outdoor space with the elegant Casa Venice Garden Bench, a beautifully crafted piece that blends classic design with everyday practicality. Made from durable cast aluminium in a refined stone finish, it is rust-resistant, lightweight, and built to withstand outdoor conditions. Designed to comfortably seat two people, it features intricate decorative detailing, gently scrolled arms, and a supportive structure that adds timeless charm to any garden or patio. Complete with a comfortable seat cushion, this bench offers a perfect spot for relaxing moments, combining style, comfort, and long-lasting durability.",
-    "info": "3m square garden parasol measuring 300×300×262cm (W×D×H), featuring a durable water- and dirt-repellent polyester canopy with a powder-coated stainless steel frame, includes a wheeled base and protective cover, and offers a double tilt mechanism with full 360° rotation for adjustable shade, with self-assembly required.",
-    "sellerUrl": "https://www.barkerandstonehouse.co.uk/garden-furniture/reef-3m-parasol-and-base-with-wheels"
   },
   {
     "id": 67,
@@ -1366,36 +1319,6 @@
     "description": "Hydroponic Anthurium ‘Lilli’ is a decorative indoor flowering plant grown without soil in a clear glass vase. It features striking pink/red “flamingo flower” spathes with glossy green leaves, creating a modern, minimal indoor display that also showcases its visible root system in water.",
     "info": "Available in approx. 30–40 cm height (including container), featuring pink/red Anthurium ‘Lilli’ flowers with green foliage, grown in a soil-free hydroponic system in a clear glass vase (approx. 14 cm wide), suitable for indoor use in bright indirect light conditions.",
     "sellerUrl": "https://www.patchplants.com/products/plants-hydroponic-anthurium-lilli/"
-  },
-  {
-    "id": 51,
-    "name": "ERYSIMUM LILAC GLOW",
-    "price": 5.99,
-    "colors": [],
-    "images": ["/images/Erysimum Lilac Glow_ plant.png"],
-    "image": "/images/Erysimum Lilac Glow_ plant.png",
-    "isNew": false,
-    "category": "plants",
-    "subcategory": "",
-    "brand": "Gardening express",
-    "description": "Erysimum ‘Lilac Glow’ is an evergreen wallflower that produces soft lilac-pink clusters of flowers with creamy centres. It is a long-flowering ornamental plant ideal for adding colour to garden beds, borders, rock gardens, and containers, especially during spring and early summer.",
-    "info": "Available in approx. 2 litre pot size, featuring lilac-pink flowers with creamy centres on an upright evergreen wallflower plant, growing to around 45–55 cm height and spread, suitable for full sun positions with well-drained soil and seasonal spring–summer flowering performance.",
-    "sellerUrl": "https://www.gardeningexpress.co.uk/erysimum-lilac-glow"
-  },
-  {
-    "id": 52,
-    "name": "SWEET PEA PLANT",
-    "price": 2.99,
-    "colors": [],
-    "images": ["/images/Sweet Pea_plant.png"],
-    "image": "/images/Sweet Pea_plant.png",
-    "isNew": false,
-    "category": "plants",
-    "subcategory": "",
-    "brand": "Thompson & Morgan",
-    "description": "Sweet Pea ‘Sweet Dreams’ is a highly fragrant climbing annual sweet pea mix producing elegant, multi-coloured cottage-garden flowers ideal for cutting, trellises, fences, and obelisks, with continuous blooming when regularly picked.",
-    "info": "Available as hardy annual seeds producing climbing plants up to approx. 180 cm height with 30 cm spread, featuring mixed fragrant multi-coloured sweet pea flowers (Lathyrus odoratus) suitable for cut flower use, grown in full sun with support structures like trellis or obelisk, flowering in summer with high fragrance and repeat blooming when deadheaded.",
-    "sellerUrl": "https://www.thompson-morgan.com/p/sweet-pea-sweet-dreams-seeds/9960TM"
   },
   {
     "id": 53,
