@@ -34,7 +34,7 @@ export function HeroSection() {
       <img
         src="images/gradient.svg"
         alt="Gradient Overlay"
-        className="absolute inset-0 w-full h-full object-cover rounded-2xl pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none translate-y-32 scale-110"
       />
       <div className="absolute inset-0 bg-black/10 rounded-2xl" />
 
