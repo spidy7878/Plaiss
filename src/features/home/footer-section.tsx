@@ -40,19 +40,15 @@ export function FooterSection() {
               <img
                 src="/images/title.svg"
                 alt="Plaiss Logo"
-                className="block w-full h-auto drop-shadow-2xl select-none pointer-events-none"
+                className="block w-full h-auto drop-shadow-2xl select-none pointer-events-none absolute left-0 md:-left-[6%] top-1/2 -translate-y-1/2"
                 style={{
-                  position: 'absolute',
-                  left: '-6%',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
                   width: '100%',
                   maxHeight: 'clamp(320px, 40vw, 1000px)',
                   objectFit: 'contain',
                 }}
               />
             </div>
-            <div className="mt-4">
+            <div className="mt-16 md:mt-4">
               <h3 className="text-white text-2xl font-normal">Stay Inspired</h3>
               <p className="text-white/80 text-sm mt-1">
                 Receive the latest trends to your inbox
@@ -61,7 +57,7 @@ export function FooterSection() {
           </div>
 
           {/* Nav Columns */}
-          <div className="flex flex-row flex-wrap gap-8 md:gap-16 pt-2">
+          <div className="grid grid-cols-2 md:flex md:flex-row justify-between md:justify-start w-full lg:w-auto gap-x-8 gap-y-12 md:gap-16 pt-2">
             {/* Shop Links */}
             <ul className="flex flex-col gap-4 text-white text-sm font-light">
               <li className="hover:underline cursor-pointer">
@@ -92,7 +88,7 @@ export function FooterSection() {
             </ul>
 
             {/* Policy Links */}
-            <ul className="flex flex-col gap-4 text-white text-sm font-light">
+            <ul className="flex flex-col gap-4 text-white text-sm font-light text-right md:text-left">
               <li className="hover:underline cursor-pointer">
                 Terms &amp; Conditions
               </li>
@@ -124,6 +120,18 @@ export function FooterSection() {
               <li className="hover:underline cursor-pointer">TikTok</li>
               <li className="hover:underline cursor-pointer">Pinterest</li>
             </ul>
+
+            {/* Mobile Contact */}
+            <div className="flex flex-col gap-2 text-white text-sm font-light mb-1 text-right md:hidden">
+              <p className="text-xl font-normal mb-1">Address</p>
+              <p>
+                124 City Road
+                <br />
+                London, EC1V 2NX
+                <br />
+                United Kingdom
+              </p>
+            </div>
           </div>
         </div>
 
@@ -190,7 +198,7 @@ export function FooterSection() {
           </div>
 
           {/* Contact */}
-          <div className="flex flex-col gap-2 text-white text-sm font-light mb-1 md:absolute md:top-0 md:right-8 md:text-right md:items-end">
+          <div className="hidden md:flex flex-col gap-2 text-white text-sm font-light mb-1 md:absolute md:top-0 md:right-8 md:text-right md:items-end">
             <p className="text-xl font-normal mb-1">Address</p>
             {/* <p>contact@plaiss.com</p> */}
             <p>

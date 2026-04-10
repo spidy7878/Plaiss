@@ -10,10 +10,8 @@ export function CategoriesSection() {
           Furnitures
         </h2>
         <p
-          className="absolute left-8 z-20 w-1/2 text-sm md:text-base text-black/90"
+          className="absolute left-8 z-20 w-[65%] md:w-1/2 text-sm md:text-base text-black/90 bottom-6 md:bottom-auto md:top-[25%] md:-translate-y-1/2"
           style={{
-            top: '25%',
-            transform: 'translateY(-50%)',
             display: '-webkit-box',
             WebkitLineClamp: 3,
             WebkitBoxOrient: 'vertical',
@@ -46,17 +44,15 @@ export function CategoriesSection() {
 
       {/* All Planters Card */}
       <Link
-        href="/planters"
+        href="/plants"
         className="relative min-h-105 bg-[#f8f6f3] md:border-r border-black"
       >
         <h2 className="absolute top-8 left-8 text-2xl font-light text-black z-20">
           Plants
         </h2>
         <p
-          className="absolute left-8 z-20 w-1/2 text-sm md:text-base text-black/90"
+          className="absolute left-8 z-20 w-[65%] md:w-1/2 text-sm md:text-base text-black/90 bottom-6 md:bottom-auto md:top-[28%] md:-translate-y-1/2"
           style={{
-            top: '28%',
-            transform: 'translateY(-50%)',
             display: '-webkit-box',
             WebkitLineClamp: 3,
             WebkitBoxOrient: 'vertical',
@@ -64,7 +60,8 @@ export function CategoriesSection() {
           }}
         >
           Bring your space to life <br />
-          with indoor greenery &amp; <br /> plant styling ideas.
+          with indoor greenery &amp; <br className="hidden md:block" /> plant
+          styling ideas.
         </p>
         <div className="absolute inset-0">
           <img

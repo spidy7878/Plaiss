@@ -29,7 +29,15 @@ export function HeroSection() {
           />
         ))}
       </div>
+
+      {/* Gradient Overlay to improve text visibility */}
+      <img
+        src="images/gradient.svg"
+        alt="Gradient Overlay"
+        className="absolute inset-0 w-full h-full object-cover rounded-2xl pointer-events-none"
+      />
       <div className="absolute inset-0 bg-black/10 rounded-2xl" />
+
       <div
         className="relative z-10 flex items-center justify-center text-center w-full h-full"
         style={{ minHeight: '14rem' }}
