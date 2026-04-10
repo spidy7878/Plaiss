@@ -36,8 +36,8 @@ const GRID_IMAGES = [
     alt: 'Table lamp',
   },
   {
-    src: 'https://images.unsplash.com/photo-1503602642458-232111445657?w=600&q=80',
-    alt: 'Wire chair',
+    src: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80',
+    alt: 'Room decor',
   },
 ]
 

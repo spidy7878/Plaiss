@@ -58,10 +58,11 @@ export function HeroSection() {
           style={{ top: '75%', transform: 'translateY(-50%)' }}
         >
           <p className="text-white text-sm sm:text-base md:text-2xl font-regular tracking-wider pointer-events-none">
-            Upload a photo, review it, and replace items with real products.
+            Shop Furniture & Plants for Your Space
             <br />
             <strong className="font-bold">
-              There&apos;s no place like Plaiss.
+              Discover curated pieces for every room - and preview them in your
+              home before you buy.
             </strong>
           </p>
           <HeroSearchBar />

@@ -206,7 +206,6 @@ export function ProductDetailClient({
     (product.colors && product.colors.length > 0 && product.colors[0].hex) || ''
   )
   const [selectedImageIndex, setSelectedImageIndex] = useState(0)
-  const [quantity, setQuantity] = useState(1)
   const [wishlisted, setWishlisted] = useState(false)
 
   const categoryLabel = toTitleCase(product.category)
@@ -294,7 +293,10 @@ export function ProductDetailClient({
             </h1>
 
             {/* Brand (replaced price) */}
-            <p className="text-xl md:text-2xl font-semibold text-black mb-5">
+            <p className="text-xl md:text-2xl font-semibold text-black mb-5 flex items-center gap-2">
+              <span className="text-base md:text-lg font-normal text-gray-400">
+                From
+              </span>
               {product.brand || ''}
             </p>
 
@@ -321,30 +323,6 @@ export function ProductDetailClient({
                 </div>
               </div>
             )}
-
-            {/* Quantity */}
-            <div className="mb-7">
-              <p className="text-sm font-medium text-black mb-2.5">Quantity</p>
-              <div className="flex items-center border border-black/25 w-fit">
-                <button
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="px-3 py-2 text-black hover:bg-black/5 transition-colors"
-                  aria-label="Decrease quantity"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <span className="px-5 py-2 text-sm font-medium text-black min-w-10 text-center select-none">
-                  {quantity}
-                </span>
-                <button
-                  onClick={() => setQuantity((q) => q + 1)}
-                  className="px-3 py-2 text-black hover:bg-black/5 transition-colors"
-                  aria-label="Increase quantity"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
 
             {/* CTA: Price, Seller button, Wishlist */}
             <div className="flex justify-center md:justify-start items-center gap-6 mb-8">
