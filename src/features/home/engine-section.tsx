@@ -139,10 +139,7 @@ export function EngineSection() {
         playsInline
         className="absolute inset-0 w-full h-full object-cover rounded-3xl"
       >
-        <source
-          src="/videos/Video Ad for AI _ SaaS Product _ Doks.AI.mp4"
-          type="video/mp4"
-        />
+        <source src="/videos/engine22.mp4" type="video/mp4" />
       </video>
 
       {/* Dark Blurry Overlay + Content — hidden after submission */}
@@ -184,8 +181,8 @@ export function EngineSection() {
                 />
 
                 <p className="text-sm text-white/80 max-w-xl leading-relaxed mb-6 text-center">
-                  Design with certainty. Not assumptions. Analyze, visualize,
-                  and optimize your space in real time — before a single
+                  Design with certainty. Not assumptions. Analyse, visualise,
+                  and optimise your space in real time — before a single
                   decision is made.
                 </p>
 

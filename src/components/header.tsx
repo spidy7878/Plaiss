@@ -701,7 +701,9 @@ export function Header() {
       `/${label
         .toLowerCase()
         .replace(/\s+/g, '-')
-        .replace(/[^a-z0-9-]/g, '')}`
+        .replace(/[^a-z0-9-]/g, '')
+        .replace(/-+/g, '-')
+        .replace(/^-+|-+$/g, '')}`
 
     const dynamic = categories
       .filter((c) => c.slug !== 'all-products' && c.slug !== 'shop-by-room')

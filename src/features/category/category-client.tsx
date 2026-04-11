@@ -226,7 +226,7 @@ export function CategoryClient({
     plants: 'images/plant-banner.jpeg',
     lighting: 'images/light-banner2.jpeg',
     decor: 'images/decor-banner.jpeg',
-    'textiles--bedding': 'images/bedding-banner.jpeg',
+    'textiles-bedding': 'images/bedding-banner.jpeg',
     rugs: 'images/rugs-banner.jpeg',
     kitchen: 'images/kitchen-banner.jpeg',
     'shop-by-room': 'images/room-banner.jpeg',

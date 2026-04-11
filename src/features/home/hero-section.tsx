@@ -13,7 +13,7 @@ export function HeroSection() {
   }, [slides.length])
 
   return (
-    <section className="relative flex flex-col items-center justify-center min-h-[60vh] sm:min-h-[75vh] md:min-h-[82vh] mt-20 lg:mt-27 mx-auto w-[92vw] rounded-2xl">
+    <section className="relative flex flex-col items-center justify-center min-h-[60vh] sm:min-h-[75vh] md:min-h-[82vh] mt-36 sm:mt-20 lg:mt-27 mx-auto w-[92vw] rounded-2xl">
       {/* Slideshow background: crossfading images */}
       <div className="absolute inset-0 rounded-2xl overflow-hidden">
         {slides.map((s, i) => (
@@ -53,16 +53,13 @@ export function HeroSection() {
             transform: 'translateY(-6%)',
           }}
         />
-        <div
-          className="absolute left-0 w-full flex flex-col items-center justify-center gap-5 px-4"
-          style={{ top: '75%', transform: 'translateY(-50%)' }}
-        >
+        <div className="absolute left-0 w-full flex flex-col items-center justify-center gap-5 px-4 top-[88%] sm:top-[75%] transform -translate-y-1/2">
           <p className="text-white text-sm sm:text-base md:text-2xl font-regular tracking-wider pointer-events-none">
             Shop Furniture & Plants for Your Space
             <br />
             <strong className="font-bold">
               Discover curated pieces for every room - and preview them in your
-              home before you buy.
+              home <span className="block sm:inline">before you buy.</span>
             </strong>
           </p>
           <HeroSearchBar />
